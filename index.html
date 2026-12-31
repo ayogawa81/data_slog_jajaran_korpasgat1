@@ -1,0 +1,3038 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SLOG KORPASGAT" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <title>SLOG KORPASGAT — Portal Data & Logistik</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --tniau-dark: #07162b;
+      --tniau-blue: #0b2545;
+      --tniau-mid: #134074;
+      --tniau-light: #1e6091;
+      --tniau-sky: #38bdf8;
+      --dark-bg: #081220;
+      --card-dark: #0f1e33;
+      --card-elevated: #152842;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-orange: #f97316;
+      --accent-orange-hover: #ea580c;
+      --accent-soft: rgba(249, 115, 22, 0.16);
+      --blue-solid: #2563eb;
+      --border-dark: #233b5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #d9a464;
+      background-image:
+        linear-gradient(180deg, #6ec3f4 0%, #bfe7f8 34%, #f4d69c 64%, #e5b36b 100%),
+        radial-gradient(circle at 82% 16%, rgba(255, 250, 224, 0.92) 0%, rgba(253, 224, 71, 0.35) 22%, transparent 48%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .desert-bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .desert-dunes-svg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 100%;
+      height: min(46vh, 340px);
+      opacity: 0.72;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .trisula-bg-watermark {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(76vw, 400px);
+      height: min(76vw, 400px);
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.18;
+    }
+
+    .app-header {
+      position: relative;
+      z-index: 10;
+      background: linear-gradient(145deg, var(--tniau-dark) 0%, var(--tniau-blue) 55%, var(--tniau-mid) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--accent-orange);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-title {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.2;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .app-title {
+        font-size: 21px;
+      }
+    }
+
+    .app-subtitle {
+      font-size: 13px;
+      color: #bae6fd;
+      font-weight: 500;
+    }
+
+    .panel-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 30, 51, 0.92);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .touch-btn {
+      min-height: 44px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      transition: all 0.15s ease;
+    }
+
+    .touch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #ffffff;
+      border: none;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+    }
+
+    .btn-orange:hover {
+      background: var(--accent-orange-hover);
+    }
+
+    .btn-forest {
+      background: var(--tniau-mid);
+      color: #ffffff;
+      border: 1.5px solid #2563eb;
+    }
+
+    .btn-outline {
+      background: #13253e;
+      color: #e2e8f0;
+      border: 1.5px solid var(--border-dark);
+    }
+
+    .cat-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      background: rgba(15, 30, 51, 0.94);
+      border: 1.5px solid var(--border-dark);
+      color: #e2e8f0;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 9px 8px;
+      text-align: center;
+      cursor: pointer;
+      line-height: 1.25;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.26);
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .cat-btn {
+        font-size: 13.5px;
+      }
+    }
+
+    .cat-btn.active {
+      background: linear-gradient(135deg, var(--tniau-mid) 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border-color: var(--accent-orange);
+      box-shadow: 0 5px 14px rgba(29, 78, 216, 0.35);
+    }
+
+    .subtab-pill {
+      min-height: 38px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #2563eb;
+      background: #0f1e33;
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .subtab-pill {
+        font-size: 13px;
+      }
+    }
+
+    .subtab-pill.active {
+      background: var(--accent-orange);
+      border-color: var(--accent-orange);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(249, 115, 22, 0.32);
+    }
+
+    .large-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 9px 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      background: #091526;
+      border: 1.5px solid #2b4870;
+      border-radius: 12px;
+    }
+
+    .large-input::placeholder {
+      color: #64748b;
+    }
+
+    .large-input:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.22);
+    }
+
+    .result-card {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 30, 51, 0.94);
+      border-radius: 14px;
+      padding: 14px;
+      border-top: 1.5px solid var(--border-dark);
+      border-right: 1.5px solid var(--border-dark);
+      border-bottom: 2px solid var(--border-dark);
+      border-left: 5px solid var(--blue-solid);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
+    }
+
+    .table-list-wrapper {
+      position: relative;
+      z-index: 1;
+      background: rgba(15, 30, 51, 0.95);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .table-list-header {
+      background: linear-gradient(90deg, var(--tniau-dark) 0%, var(--tniau-mid) 100%);
+      color: #ffffff;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      border-bottom: 2.5px solid var(--accent-orange);
+    }
+
+    .table-row-item {
+      border-bottom: 1.5px solid #1c3250;
+      background: #0f1e33;
+      transition: background-color 0.15s ease;
+    }
+
+    .table-row-item:nth-child(even) {
+      background: #13253e;
+    }
+
+    .table-row-item:last-child {
+      border-bottom: none;
+    }
+
+    .table-row-summary {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 11px 12px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .table-row-summary:active,
+    .table-row-item.expanded .table-row-summary {
+      background: #193254;
+    }
+
+    .row-number-badge {
+      min-width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: #1c3659;
+      color: #93c5fd;
+      font-weight: 800;
+      font-size: 12.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .table-row-item.expanded .row-number-badge {
+      background: var(--accent-orange);
+      color: #ffffff;
+    }
+
+    .row-main-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    @media (min-width: 640px) {
+      .row-main-title {
+        font-size: 16px;
+      }
+    }
+
+    .row-sub-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .row-chevron {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-orange);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .table-row-item.expanded .row-chevron {
+      transform: rotate(180deg);
+    }
+
+    .table-row-detail {
+      display: none;
+      padding: 12px;
+      background: #0a1628;
+      border-top: 1.5px dashed #28446b;
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .table-row-item.expanded .table-row-detail {
+      display: block;
+    }
+
+    .result-card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #f8fafc;
+      line-height: 1.3;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1.5px dashed #28446b;
+    }
+
+    .data-row {
+      padding: 6px 0;
+      border-bottom: 1px solid #1b304d;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .data-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .data-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #93c5fd;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .data-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f1f5f9;
+      word-break: break-word;
+    }
+
+    .mode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .badge-demo {
+      background: rgba(249, 115, 22, 0.18);
+      color: #fdba74;
+      border: 1.5px solid #f97316;
+    }
+
+    .badge-live {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1.5px solid #0284c7;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--tniau-dark);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      border: 1.5px solid var(--accent-orange);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.25s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-box.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .floating-scroll-group {
+      position: fixed;
+      right: 10px;
+      bottom: 14px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .floating-scroll-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(11, 37, 69, 0.25);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0.45;
+      box-shadow: none;
+      transition: background-color 0.18s ease, color 0.18s ease, transform 0.15s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+
+    .floating-scroll-btn:hover,
+    .floating-scroll-btn:active {
+      background: rgba(249, 115, 22, 0.85);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      opacity: 0.92;
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Lapisan Latar Belakang Gurun Pasir -->
+  <div class="desert-bg-layer" aria-hidden="true">
+    <svg class="desert-dunes-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="duneBack" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#f2c982" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#d89d4e" stop-opacity="0.98" />
+        </linearGradient>
+        <linearGradient id="duneMid" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#eab35b" stop-opacity="0.96" />
+          <stop offset="100%" stop-color="#c98537" stop-opacity="1" />
+        </linearGradient>
+        <linearGradient id="duneFront" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#dfa049" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#b8742b" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <path d="M0,205 Q280,108 620,190 T1440,158 L1440,420 L0,420 Z" fill="url(#duneBack)" />
+      <path d="M0,260 Q390,168 790,255 T1440,218 L1440,420 L0,420 Z" fill="url(#duneMid)" />
+      <path d="M0,325 Q470,248 960,325 T1440,298 L1440,420 L0,420 Z" fill="url(#duneFront)" />
+    </svg>
+  </div>
+
+  <!-- Watermark Perisai Korpasgat -->
+  <div class="trisula-bg-watermark" aria-hidden="true">
+    <svg viewBox="0 0 240 250" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path id="bgKorpasgatArc" d="M 32 62 Q 120 26 208 62" />
+      </defs>
+      <path d="M 18 46 Q 120 6 222 46 L 120 242 Z" fill="#dc2626" stroke="#0f172a" stroke-width="6" stroke-linejoin="round" />
+      <path d="M 33 73 Q 120 39 207 73" stroke="#0f172a" stroke-width="5" fill="none" />
+      <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="23" letter-spacing="2.2">
+        <textPath href="#bgKorpasgatArc" startOffset="50%" text-anchor="middle">KORPASGAT</textPath>
+      </text>
+      <path d="M 120 64 L 124 79 L 122.5 79 L 122.5 214 L 126 210 L 127 214 L 122.5 220 L 120 227 L 117.5 220 L 113 214 L 114 210 L 117.5 214 L 117.5 79 L 116 79 Z" fill="#ffffff" />
+      <path d="M 120 112 C 103 112, 96 100, 98 81 L 94 84 L 100 69 L 106 84 L 102 81 C 101 96, 107 106, 120 106 Z" fill="#ffffff" />
+      <path d="M 120 112 C 137 112, 144 100, 142 81 L 146 84 L 140 69 L 134 84 L 138 81 C 139 96, 133 106, 120 106 Z" fill="#ffffff" />
+      <polygon points="71,100 121,126 110,135 170,178 119,151 130,142" fill="#ffffff" />
+      <g transform="rotate(-38 120 142)">
+        <rect x="76" y="139" width="23" height="6" rx="2" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" />
+        <rect x="99" y="134" width="4" height="16" rx="1.5" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" />
+        <path d="M 103 138 L 154 139 L 166 142 L 154 145 L 103 146 Z" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" />
+        <line x1="106" y1="142" x2="154" y2="142" stroke="#dc2626" stroke-width="1" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Header Aplikasi -->
+  <header class="app-header px-3.5 py-3">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center flex-shrink-0" title="Lambang KORPASGAT">
+          <svg viewBox="0 0 240 250" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo KORPASGAT">
+            <defs>
+              <path id="hdrKorpasgatArc" d="M 32 62 Q 120 26 208 62" />
+            </defs>
+            <path d="M 18 46 Q 120 6 222 46 L 120 242 Z" fill="#ef0000" stroke="#000000" stroke-width="7" stroke-linejoin="round" />
+            <path d="M 33 73 Q 120 39 207 73" stroke="#000000" stroke-width="5.5" fill="none" />
+            <text fill="#ffffff" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="23" letter-spacing="2">
+              <textPath href="#hdrKorpasgatArc" startOffset="50%" text-anchor="middle">KORPASGAT</textPath>
+            </text>
+            <path d="M 120 64 L 124 79 L 122.5 79 L 122.5 214 L 126 210 L 127 214 L 122.5 220 L 120 227 L 117.5 220 L 113 214 L 114 210 L 117.5 214 L 117.5 79 L 116 79 Z" fill="#ffffff" />
+            <path d="M 120 112 C 103 112, 96 100, 98 81 L 94 84 L 100 69 L 106 84 L 102 81 C 101 96, 107 106, 120 106 Z" fill="#ffffff" />
+            <path d="M 120 112 C 137 112, 144 100, 142 81 L 146 84 L 140 69 L 134 84 L 138 81 C 139 96, 133 106, 120 106 Z" fill="#ffffff" />
+            <polygon points="71,100 121,126 110,135 170,178 119,151 130,142" fill="#ffffff" />
+            <g transform="rotate(-38 120 142)">
+              <rect x="76" y="139" width="23" height="6" rx="2" fill="#ffffff" stroke="#ef0000" stroke-width="1.2" />
+              <rect x="99" y="134" width="4" height="16" rx="1.5" fill="#ffffff" stroke="#ef0000" stroke-width="1.2" />
+              <path d="M 103 138 L 154 139 L 166 142 L 154 145 L 103 146 Z" fill="#ffffff" stroke="#ef0000" stroke-width="1.2" />
+              <line x1="106" y1="142" x2="154" y2="142" stroke="#ef0000" stroke-width="1" />
+            </g>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="app-title m-0 truncate">SLOG KORPASGAT</h1>
+          <p class="app-subtitle m-0 mt-0.5 truncate">Portal Data Personel, Materiil &amp; Arsip</p>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-shrink-0">
+        <button type="button" id="btnInstallPwa" onclick="triggerInstallPwa()" class="min-h-[42px] px-3 rounded-[12px] bg-[#f97316] hover:bg-[#ea580c] text-white font-extrabold text-xs sm:text-sm border border-white/25 shadow-md cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap">
+          Instal App
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-2xl mx-auto px-3 pt-3 space-y-3">
+    <!-- Panel Status -->
+    <section class="panel-card px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-extrabold text-[#93c5fd] text-xs sm:text-sm">Status:</span>
+        <span id="modeBadge" class="mode-badge badge-live">● Terhubung Online</span>
+        <button type="button" id="onlineUsersBtn" onclick="openOnlineUsersModal()" class="mode-badge bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/60 cursor-pointer transition-colors" title="Lihat siapa saja yang sedang online">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="onlineCountText">1 Online</span>
+        </button>
+        <span id="schemaBadge" class="hidden text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50"></span>
+      </div>
+      <button type="button" class="touch-btn btn-outline !min-h-[36px] !px-3 !py-1.5 !text-xs sm:!text-sm" onclick="loadTabData(true)" title="Muat Ulang Data Online">
+        Segarkan
+      </button>
+    </section>
+
+    <!-- 6 Kategori Utama -->
+    <section aria-label="Kategori Data Utama">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" class="cat-btn active" data-cat="PERSONEL" onclick="selectCategory('PERSONEL', this)">
+          Personel &amp; Pejabat
+        </button>
+        <button type="button" class="cat-btn" data-cat="ALPALSUS" onclick="selectCategory('ALPALSUS', this)">
+          Alpalsus
+        </button>
+        <button type="button" class="cat-btn" data-cat="SENJATA" onclick="selectCategory('SENJATA', this)">
+          Senjata &amp; Munisi
+        </button>
+        <button type="button" class="cat-btn" data-cat="RANMOR" onclick="selectCategory('RANMOR', this)">
+          Ranmor &amp; Ransus
+        </button>
+        <button type="button" class="cat-btn" data-cat="LOGISTIK" onclick="selectCategory('LOGISTIK', this)">
+          Logistik &amp; Kapor
+        </button>
+        <button type="button" class="cat-btn" data-cat="ARSIP" onclick="selectCategory('ARSIP', this)">
+          Arsip &amp; Hot News
+        </button>
+      </div>
+    </section>
+
+    <!-- Sub Tab Pill -->
+    <section aria-label="Sub Kategori Tab">
+      <div id="subtabContainer" class="flex flex-nowrap overflow-x-auto scrollbar-hide gap-1.5 pb-1"></div>
+    </section>
+
+    <!-- Pencarian & Filter -->
+    <section class="panel-card p-3">
+      <label for="searchInput" class="block font-extrabold text-[#93c5fd] text-xs sm:text-sm mb-1.5">
+        Cari Nama, NRP, Satuan, Plat, atau Barang:
+      </label>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input
+          type="text"
+          id="searchInput"
+          class="large-input flex-1"
+          placeholder="Ketik kata kunci (otomatis menyaring)..."
+          oninput="handleSearchInput()"
+          onkeydown="if(event.key==='Enter') executeSearch()"
+        />
+        <div class="flex gap-2">
+          <button type="button" class="touch-btn btn-orange flex-1 sm:flex-none px-5" onclick="executeSearch()">
+            Cari
+          </button>
+          <button type="button" id="clearSearchBtn" class="touch-btn btn-outline px-3.5" onclick="clearSearch()" title="Reset Pencarian &amp; Filter">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="unitFilterBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <label for="unitSelect" class="block font-extrabold text-[#93c5fd] mb-1.5 text-xs sm:text-sm">
+          Filter Data per Satuan (Barang Apa Saja di Satuan Tersebut):
+        </label>
+        <select id="unitSelect" class="large-input" onchange="handleUnitFilterChange()">
+          <option value="">-- Semua Satuan (Tampilkan Semua Barang) --</option>
+        </select>
+        <div id="unitWaExportWrap" class="hidden mt-2">
+          <button type="button" id="btnSendUnitWa" onclick="sendUnitFilteredDataToWhatsApp()" class="touch-btn w-full bg-[#16a34a] hover:bg-[#15803d] text-white border-none shadow-sm">
+            Kirim Data Satuan ke WA
+          </button>
+        </div>
+      </div>
+
+      <div id="kaporExportBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <div class="font-extrabold text-[#93c5fd] mb-2 text-xs sm:text-sm">
+          Kelola &amp; Unduh Data Kapor Staflog:
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" class="touch-btn w-full bg-[#1d4ed8] text-white border-none shadow-sm" onclick="openKaporFormModal('add')">
+            Tambah Personel
+          </button>
+          <button type="button" class="touch-btn btn-forest w-full" onclick="exportKaporExcel()">
+            Unduh Excel (.xls)
+          </button>
+          <button type="button" class="touch-btn btn-orange w-full" onclick="exportKaporPdf()">
+            Cetak / PDF
+          </button>
+        </div>
+      </div>
+
+      <div id="pejabatActionBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <div class="font-extrabold text-[#93c5fd] mb-2 text-xs sm:text-sm">
+          Kelola Data Nama Pejabat (2 Arah):
+        </div>
+        <button type="button" class="touch-btn w-full bg-[#1d4ed8] text-white border-none shadow-sm" onclick="openPejabatFormModal('add')">
+          Tambah Nama Pejabat Baru
+        </button>
+      </div>
+
+      <div id="arsipActionBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <div class="font-extrabold text-[#93c5fd] mb-2 text-xs sm:text-sm">
+          Kelola &amp; Unggah Arsip Surat (PDF / Gambar / Dokumen):
+        </div>
+        <button type="button" class="touch-btn w-full bg-[#1d4ed8] text-white border-none shadow-sm" onclick="openArsipFormModal()">
+          Tambah Arsip Surat (PDF / Lainnya)
+        </button>
+      </div>
+
+      <div id="hotNewsActionBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <div class="font-extrabold text-[#93c5fd] mb-2 text-xs sm:text-sm">
+          Kelola Video &amp; Berita Terkini (YouTube / YouTube Shorts):
+        </div>
+        <button type="button" class="touch-btn w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white border-none shadow-sm" onclick="openHotNewsFormModal()">
+          Tambah Video Hot News (YouTube / Shorts)
+        </button>
+      </div>
+
+      <div class="mt-2.5 pt-2 border-t border-[#233b5c] flex flex-wrap items-center justify-between gap-2 font-bold text-[#94a3b8] text-xs sm:text-sm">
+        <span>Tab Aktif: <strong id="activeTabText" class="text-[#f8fafc]">NOMINATIF</strong></span>
+        <span id="resultCountText" class="bg-[#162d4d] text-[#7dd3fc] border border-[#2563eb]/40 px-2.5 py-0.5 rounded-full">0 data tampil</span>
+      </div>
+    </section>
+
+    <!-- Daftar Hasil -->
+    <section id="cardsContainer" class="space-y-3" aria-live="polite"></section>
+  </main>
+
+  <footer class="relative z-10 max-w-2xl mx-auto px-4 pt-6 pb-4 text-center">
+    <p class="m-0 font-extrabold tracking-wide text-[#93c5fd]/80 text-xs">
+      © SLOG KORPASGAT YN 2026
+    </p>
+  </footer>
+
+  <!-- Tombol Gulir Cepat -->
+  <div class="floating-scroll-group" aria-label="Navigasi Gulir Cepat">
+    <button type="button" class="floating-scroll-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Ke Paling Atas" aria-label="Gulir ke paling atas">▲</button>
+    <button type="button" class="floating-scroll-btn" onclick="window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })" title="Ke Paling Bawah" aria-label="Gulir ke paling bawah">▼</button>
+  </div>
+
+  <div id="toastBox" class="toast-box" role="status"></div>
+
+  <!-- Modal Panduan Instal PWA -->
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-lg mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-[#07162b] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#f97316]">
+        <h2 class="text-xl font-extrabold m-0">Instal SLOG KORPASGAT di HP</h2>
+        <button type="button" onclick="closeInstallGuideModal()" class="w-11 h-11 rounded-xl bg-white/15 text-white font-extrabold text-xl border-none cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-[#f1f5f9]">
+        <p class="font-bold text-base m-0 text-[#cbd5e1]">
+          Pasang aplikasi ini ke Layar Utama (Home Screen) HP Anda agar bisa dibuka langsung seperti aplikasi resmi tanpa membuka browser:
+        </p>
+        <div class="p-4 rounded-xl bg-[#132947] border-2 border-[#2563eb] space-y-1.5">
+          <div class="font-extrabold text-[#7dd3fc] text-base">Pengguna Android (Chrome / Edge):</div>
+          <ol class="list-decimal pl-5 m-0 space-y-1 text-sm font-bold text-[#e2e8f0]">
+            <li>Ketuk ikon titik tiga <strong>( ⋮ )</strong> di pojok kanan atas browser.</li>
+            <li>Pilih menu <strong>"Instal aplikasi"</strong> atau <strong>"Tambahkan ke Layar utama"</strong>.</li>
+            <li>Ketuk <strong>"Instal"</strong> — ikon <strong>SLOG KORPASGAT</strong> akan muncul di menu HP Anda.</li>
+          </ol>
+        </div>
+        <div class="p-4 rounded-xl bg-[#271b16] border-2 border-[#f97316] space-y-1.5">
+          <div class="font-extrabold text-[#fdba74] text-base">Pengguna iPhone / iPad (Safari):</div>
+          <ol class="list-decimal pl-5 m-0 space-y-1 text-sm font-bold text-[#fed7aa]">
+            <li>Ketuk tombol <strong>Bagikan (Share ⬆️)</strong> di bagian bawah layar Safari.</li>
+            <li>Geser ke bawah dan pilih <strong>"Tambah ke Layar Utama" (Add to Home Screen)</strong>.</li>
+            <li>Ketuk <strong>"Tambah" (Add)</strong> di pojok kanan atas.</li>
+          </ol>
+        </div>
+        <button type="button" onclick="closeInstallGuideModal()" class="touch-btn btn-forest w-full">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Form Kapor -->
+  <div id="kaporModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-xl mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="bg-[#07162b] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#f97316]">
+        <h2 id="kaporModalTitle" class="text-xl font-extrabold m-0">Edit Ukuran Kapor</h2>
+        <button type="button" onclick="closeKaporFormModal()" class="w-11 h-11 rounded-xl bg-white/15 text-white font-extrabold text-xl border-none cursor-pointer">✕</button>
+      </div>
+      <form id="kaporForm" class="p-4 sm:p-5 space-y-3" onsubmit="submitKaporForm(event)">
+        <input type="hidden" id="kaporFormMode" value="edit" />
+        <input type="hidden" id="kaporMatchKey" value="" />
+        <input type="hidden" id="kf_NO" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NAMA LENGKAP *</label><input type="text" id="kf_NAMA" required class="large-input" placeholder="Nama & Gelar" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">PANGKAT</label><input type="text" id="kf_PANGKAT" class="large-input" placeholder="Contoh: Kolonel Kal" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NRP</label><input type="text" id="kf_NRP" class="large-input" placeholder="Nomor NRP" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NO TELP / WA</label><input type="text" id="kf_NO_TELP" class="large-input" placeholder="0812..." /></div>
+        </div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">JABATAN</label><input type="text" id="kf_JABATAN" class="large-input" placeholder="Jabatan di Staflog" /></div>
+        <div class="pt-2 border-t-2 border-dashed border-[#28446b]">
+          <div class="font-extrabold text-sm text-[#fdba74] mb-2 uppercase">Ukuran Perlengkapan Kapor:</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">TUTUP KEPALA</label><input type="text" id="kf_TUTUP_KEPALA" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">BAJU PDH</label><input type="text" id="kf_BAJU_PDH" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">CELANA PDH</label><input type="text" id="kf_CELANA_PDH" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">T-SHIRT</label><input type="text" id="kf_T_SHIRT" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">PDL TNI</label><input type="text" id="kf_PDL_TNI" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">PAKAIAN OLGA</label><input type="text" id="kf_PAKAIAN_OLGA" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">TUTUP KAKI</label><input type="text" id="kf_TUTUP_KAKI" class="large-input !min-h-[48px] !px-3" /></div>
+            <div><label class="block font-bold text-xs text-[#94a3b8] mb-1">SEPATU PDL</label><input type="text" id="kf_SEPATU_PDL" class="large-input !min-h-[48px] !px-3" /></div>
+          </div>
+        </div>
+        <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" id="kaporSubmitBtn" class="touch-btn btn-orange flex-1">Simpan ke Google Sheet</button>
+          <button type="button" onclick="closeKaporFormModal()" class="touch-btn btn-outline sm:w-32">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Form Pejabat -->
+  <div id="pejabatModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-xl mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="bg-[#07162b] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#f97316]">
+        <h2 id="pejabatModalTitle" class="text-xl font-extrabold m-0">Edit Data Nama Pejabat</h2>
+        <button type="button" onclick="closePejabatFormModal()" class="w-11 h-11 rounded-xl bg-white/15 text-white font-extrabold text-xl border-none cursor-pointer">✕</button>
+      </div>
+      <form id="pejabatForm" class="p-4 sm:p-5 space-y-3" onsubmit="submitPejabatForm(event)">
+        <input type="hidden" id="pejabatFormMode" value="edit" />
+        <input type="hidden" id="pejabatMatchKey" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NO URUT</label><input type="text" id="pf_NO" class="large-input" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">TAHUN</label><input type="text" id="pf_TAHUN" class="large-input" /></div>
+        </div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NAMA PEJABAT &amp; GELAR *</label><input type="text" id="pf_NAMA" required class="large-input" /></div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">PANGKAT</label><input type="text" id="pf_PANGKAT" class="large-input" /></div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">JABATAN</label><input type="text" id="pf_JABATAN" class="large-input" /></div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NOMOR LEGALITAS</label><input type="text" id="pf_NOMOR_LEGALITAS" class="large-input" /></div>
+        <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" id="pejabatSubmitBtn" class="touch-btn btn-orange flex-1">Simpan ke Google Sheet</button>
+          <button type="button" onclick="closePejabatFormModal()" class="touch-btn btn-outline sm:w-32">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Form Arsip -->
+  <div id="arsipModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-xl mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="bg-[#07162b] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#f97316]">
+        <h2 id="arsipModalTitle" class="text-xl font-extrabold m-0">Tambah Arsip Surat Baru</h2>
+        <button type="button" onclick="closeArsipFormModal()" class="w-11 h-11 rounded-xl bg-white/15 text-white font-extrabold text-xl border-none cursor-pointer">✕</button>
+      </div>
+      <form id="arsipForm" class="p-4 sm:p-5 space-y-3" onsubmit="submitArsipForm(event)">
+        <input type="hidden" id="arsipFormMode" value="add" />
+        <input type="hidden" id="arsipMatchKey" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">TGL TERIMA / INPUT *</label><input type="text" id="af_TGL" required class="large-input" placeholder="DD/MM/YYYY" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">TGL SURAT *</label><input type="text" id="af_TGL_SURAT" required class="large-input" placeholder="DD/MM/YYYY" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">DARI / PENGIRIM *</label><input type="text" id="af_DARI" required class="large-input" /></div>
+          <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">NO SURAT / AGENDA</label><input type="text" id="af_NO" class="large-input" /></div>
+        </div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">PERIHAL SURAT *</label><input type="text" id="af_PERIHAL" required class="large-input" /></div>
+        <div class="p-3.5 rounded-xl bg-[#091526] border-2 border-dashed border-[#2b4870] space-y-2.5">
+          <label class="block font-extrabold text-sm text-[#93c5fd]">UNGGAH FILE SURAT — BISA MULTI FILE (PDF, JPG, PNG, DOC, XLS):</label>
+          <input type="file" id="af_FILE" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png,application/pdf,image/*" class="w-full text-base font-bold text-[#e2e8f0] file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:font-extrabold file:bg-[#1d4ed8] file:text-white cursor-pointer" onchange="handleArsipFileChange(this)" />
+          <div id="af_FILE_INFO" class="text-sm font-bold text-[#38bdf8] hidden"></div>
+          <div id="af_FILE_LIST" class="space-y-1.5 hidden"></div>
+          <div>
+            <label class="block font-bold text-xs text-[#94a3b8] mb-1">ATAU TEMPEL TAUTAN GOOGLE DRIVE (OPSIONAL, PISAHKAN DENGAN KOMA/BARIS BARU):</label>
+            <input type="text" id="af_DRIVE_URL" class="large-input !min-h-[48px] !text-base" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+        </div>
+        <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" id="arsipSubmitBtn" class="touch-btn btn-orange flex-1">Simpan Arsip Surat</button>
+          <button type="button" onclick="closeArsipFormModal()" class="touch-btn btn-outline sm:w-32">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Preview Arsip -->
+  <div id="arsipPreviewModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs overflow-y-auto p-2 sm:p-5">
+    <div class="max-w-3xl mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-2">
+      <div class="bg-[#07162b] text-white px-4 py-3.5 flex items-center justify-between gap-2 border-b-4 border-[#f97316]">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#fdba74]">Preview Dokumen Arsip</div>
+          <h2 id="previewModalTitle" class="text-lg sm:text-xl font-extrabold m-0 truncate">Detail Surat Arsip</h2>
+        </div>
+        <button type="button" onclick="closeArsipPreviewModal()" class="w-11 h-11 rounded-xl bg-white/15 text-white font-extrabold text-xl border-none cursor-pointer flex-shrink-0">✕</button>
+      </div>
+      <div id="arsipPreviewBody" class="p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Modal Hot News -->
+  <div id="hotNewsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-xl mx-auto bg-[#0f1e33] border-2 border-[#2563eb] rounded-2xl shadow-2xl overflow-hidden my-4">
+      <div class="bg-[#07162b] text-white px-5 py-4 flex items-center justify-between border-b-4 border-[#f97316]">
+        <h2 class="text-lg sm:text-xl font-extrabold m-0">Tambah Video Hot News</h2>
+        <button type="button" onclick="closeHotNewsFormModal()" class="w-10 h-10 rounded-xl bg-white/15 text-white font-extrabold text-lg border-none cursor-pointer">✕</button>
+      </div>
+      <form id="hotNewsForm" class="p-4 sm:p-5 space-y-3" onsubmit="submitHotNewsForm(event)">
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">JUDUL / BERITA *</label><input type="text" id="hn_JUDUL" required class="large-input" /></div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">LINK VIDEO YOUTUBE / YOUTUBE SHORTS *</label><input type="url" id="hn_LINK" required class="large-input" /></div>
+        <div><label class="block font-extrabold text-sm text-[#93c5fd] mb-1">KETERANGAN / TANGGAL (OPSIONAL)</label><textarea id="hn_KETERANGAN" rows="2" class="large-input"></textarea></div>
+        <div class="pt-3 flex flex-col sm:flex-row gap-2.5">
+          <button type="submit" id="hotNewsSubmitBtn" class="touch-btn btn-orange flex-1">Simpan Video Hot News</button>
+          <button type="button" onclick="closeHotNewsFormModal()" class="touch-btn btn-outline sm:w-32">Batal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Hapus -->
+  <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-md mx-auto bg-[#0f1e33] border-2 border-[#dc2626] rounded-2xl shadow-2xl overflow-hidden my-10">
+      <div class="bg-[#7f1d1d] text-white px-5 py-3.5 flex items-center justify-between border-b-4 border-[#dc2626]">
+        <h2 class="text-lg font-extrabold m-0">Konfirmasi Hapus Data</h2>
+        <button type="button" onclick="closeDeleteConfirmModal()" class="w-9 h-9 rounded-xl bg-white/15 text-white font-extrabold text-base border-none cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4">
+        <p class="text-sm font-bold text-[#e2e8f0] m-0">
+          Apakah Anda yakin ingin menghapus data berikut secara permanen dari Google Sheet (<strong id="deleteModalTabName" class="text-[#fdba74]"></strong>)?
+        </p>
+        <div class="p-3 rounded-xl bg-[#091526] border border-[#dc2626]/60">
+          <div class="text-xs font-extrabold uppercase text-[#f87171] mb-1">Item yang akan dihapus:</div>
+          <div id="deleteModalItemTitle" class="text-base font-extrabold text-white break-words"></div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" id="confirmDeleteBtn" onclick="executeDeleteRow()" class="touch-btn flex-1 bg-[#dc2626] hover:bg-[#b91c1c] text-white border-none shadow-sm">
+            Ya, Hapus dari Google Sheet
+          </button>
+          <button type="button" onclick="closeDeleteConfirmModal()" class="touch-btn btn-outline sm:w-28">Batal</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Identitas & Daftar Pengguna Online -->
+  <div id="onlineUsersModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs overflow-y-auto p-3 sm:p-6">
+    <div class="max-w-lg mx-auto bg-[#0f1e33] border-2 border-[#10b981] rounded-2xl shadow-2xl overflow-hidden my-6">
+      <div class="bg-[#064e3b] text-white px-5 py-3.5 flex items-center justify-between border-b-4 border-[#10b981]">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-300 animate-pulse"></span>
+          <h2 class="text-lg font-extrabold m-0">Pengguna Online Saat Ini</h2>
+        </div>
+        <button type="button" id="onlineModalHeaderCloseBtn" onclick="closeOnlineUsersModal()" class="w-9 h-9 rounded-xl bg-white/15 text-white font-extrabold text-base border-none cursor-pointer">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-4">
+        <div id="presenceLockBanner" class="hidden p-3 rounded-xl bg-[#f97316]/15 border border-[#f97316] text-[#fed7aa] text-xs sm:text-sm font-bold">
+          Silakan isi <strong>Pangkat, Nama, dan NRP</strong> sesuai data <strong>NOMINATIF</strong> untuk membuka semua tab aplikasi.
+        </div>
+        <div id="presenceIdentitySummary" class="hidden p-3 rounded-xl bg-[#091526] border border-emerald-500/50 flex items-center justify-between gap-2.5">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[11px] font-extrabold uppercase text-[#6ee7b7]">Terverifikasi:</span>
+              <span id="presenceSummaryName" class="text-sm font-extrabold text-white truncate"></span>
+            </div>
+            <div id="presenceSummaryMeta" class="text-xs font-semibold text-[#93c5fd] truncate mt-0.5"></div>
+          </div>
+          <button type="button" onclick="togglePresenceIdentityForm(true)" class="touch-btn btn-outline !min-h-[34px] !px-3 !py-1 !text-xs flex-shrink-0">
+            Edit Identitas
+          </button>
+        </div>
+        <div id="presenceIdentityFormWrap" class="p-3.5 rounded-xl bg-[#091526] border border-[#233b5c] space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase text-[#6ee7b7]">Identitas Anda (Wajib Sesuai Nominatif)</span>
+            <span id="myPresenceStatusBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">Aktif</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="presenceRankInput" class="block text-[11px] font-bold text-[#94a3b8] mb-1">PANGKAT *</label>
+              <input type="text" id="presenceRankInput" class="large-input !min-h-[40px] !text-sm" placeholder="Contoh: Letkol Kal" />
+            </div>
+            <div>
+              <label for="presenceNrpInput" class="block text-[11px] font-bold text-[#94a3b8] mb-1">NRP *</label>
+              <input type="text" id="presenceNrpInput" class="large-input !min-h-[40px] !text-sm" placeholder="Contoh: 528412" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="presenceNameInput" class="block text-[11px] font-bold text-[#94a3b8] mb-1">NAMA LENGKAP *</label>
+              <input type="text" id="presenceNameInput" class="large-input !min-h-[40px] !text-sm" placeholder="Contoh: Budi Santoso" />
+            </div>
+          </div>
+          <div id="presenceDevicePreview" class="text-[11px] font-semibold text-[#94a3b8]"></div>
+          <div class="flex gap-2">
+            <button type="button" id="savePresenceBtn" onclick="saveMyPresenceIdentity()" class="touch-btn flex-1 !min-h-[40px] !text-sm bg-[#059669] hover:bg-[#047857] text-white border-none">
+              Verifikasi &amp; Simpan Identitas
+            </button>
+            <button type="button" id="cancelPresenceEditBtn" onclick="togglePresenceIdentityForm(false)" class="hidden touch-btn btn-outline !min-h-[40px] !px-3 !text-sm">
+              Batal
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase text-[#93c5fd]">Daftar Aktif (2 Menit Terakhir)</span>
+            <span id="onlineModalCountText" class="text-xs font-extrabold text-emerald-300">1 orang</span>
+          </div>
+          <div id="onlineUsersList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+
+        <button type="button" id="onlineModalFooterCloseBtn" onclick="closeOnlineUsersModal()" class="touch-btn btn-outline w-full">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_SHEET_ID = "1UWqo7KocAFdEyPZ9ULD5fEyRr-sznm12LHpZeiJFAXI";
+    const DEFAULT_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxzMFwO4lkYduGnwBi5rLlKUcPBAT7zYQb0NpY9-e9c_LLYHAIebCUCdOQypw7HOBP7PQ/exec";
+
+    const CATEGORY_TABS = {
+      PERSONEL: ["NOMINATIF", "NAMA PEJABAT"],
+      ALPALSUS: ["ALPALSUS RIEL", "ALPALSUS TOTAL"],
+      SENJATA: ["SENMU RIEL", "SENMU TOTAL"],
+      RANMOR: ["MASTER RANMOR", "RANSUS", "CEKLIST RANSUS"],
+      LOGISTIK: ["BATA LOG SAT", "UKURAN KAPOR STAFLOG"],
+      ARSIP: ["ARSIP", "HOT NEWS"]
+    };
+
+    const DEMO_DATA = {
+      "NOMINATIF": [
+        { "NO": "1", "NAMA": "Budi Santoso, S.T.", "PANGKAT": "Letkol Kal", "NRP": "528412", "TANGGAL LAHIR": "14/05/1984", "JABATAN": "Pabandya Bekum Slog", "SATUAN": "Mako Korpasgat", "NO TELP": "081234567890", "K": "uji kosong", "AA": "uji kosong" },
+        { "NO": "2", "NAMA": "Rina Wijaya", "PANGKAT": "Mayor Kal", "NRP": "534901", "TANGGAL LAHIR": "22/08/1987", "JABATAN": "Kaur Mat Slog", "SATUAN": "Wingko I", "NO TELP": "081298765432", "L": "uji kosong" }
+      ],
+      "NAMA PEJABAT": [
+        { "NO": "1", "NAMA": "Kolonel Kal Andi Pratama", "PANGKAT": "Kolonel Kal", "JABATAN": "Aslog Korpasgat", "NOMOR LEGALITAS": "SKEP/102/IV/2026", "TAHUN": "2026" }
+      ],
+      "ALPALSUS RIEL": [
+        { "NO": "1", "NAMA BARANG": "Payung Udara Orang (PUO)", "SATUAN": "SET", "Mako": "4", "Wingko I": "12", "Wingko II": "8" }
+      ],
+      "ALPALSUS TOTAL": [
+        { "NO": "1", "NAMA BARANG": "Payung Udara Orang (PUO)", "SATUAN": "SET", "TOTAL": "24", "KONDISI": "Baik" }
+      ],
+      "SENMU RIEL": [
+        { "NO": "1", "NAMA BARANG": "Senapan Serbu SS2-V4", "SATUAN": "PUCUK", "Mako": "10", "Wingko I": "45", "Wingko II": "40" }
+      ],
+      "SENMU TOTAL": [
+        { "NO": "1", "NAMA BARANG": "Senapan Serbu SS2-V4", "SATUAN": "PUCUK", "TOTAL": "95", "KONDISI": "Baik" }
+      ],
+      "MASTER RANMOR": [
+        { "NO": "1", "MEREK RANMOR": "Toyota Hilux Double Cabin", "NO PLAT BARU": "4101-01", "SATUAN": "Mako Korpasgat", "KONDISI": "Baik" }
+      ],
+      "RANSUS": [
+        { "NO": "1", "MEREK RANMOR": "Rantis P6 ATAV", "NO PLAT BARU": "8802-01", "SATUAN": "Wingko I", "KONDISI": "Baik" }
+      ],
+      "CEKLIST RANSUS": [
+        { "NO": "1", "MEREK RANMOR": "Rantis P6 ATAV", "SATUAN": "Wingko I", "CATATAN": "Oli & aki normal" }
+      ],
+      "BATA LOG SAT": [
+        { "NO": "1", "NAMA OPT/ADM LOGISTIK": "Serka Dedi Kurniawan", "NAMA SATUAN": "Wingko I", "NO TELEPON": "081311223344" }
+      ],
+      "UKURAN KAPOR STAFLOG": [
+        { "NO": "1", "NAMA": "Budi Santoso, S.T.", "PANGKAT": "Letkol Kal", "NRP": "528412", "JABATAN": "Pabandya Bekum Slog", "TUTUP KEPALA": "57", "BAJU PDH": "15.5", "CELANA PDH": "32", "T-SHIRT": "L", "PDL TNI": "EB", "PAKAIAN OLGA": "L", "TUTUP KAKI": "42", "SEPATU PDL": "42", "NO TELP": "081234567890" }
+      ],
+      "ARSIP": [
+        { "NO": "B/145/XII/2026", "TGL": "18/12/2026", "TGL SURAT": "17/12/2026", "DARI": "Dislogau", "PERIHAL": "Laporan Kesiapan Materiil TW IV 2026", "DOKUMEN": "ARSIP_FILES_/Laporan_TW4_2026.pdf" }
+      ],
+      "HOT NEWS": [
+        { "JUDUL": "Latihan Terjun Bebas Korpasgat 2026", "LINK VIDEO": "https://www.youtube.com/watch?v=dQw4w9WgXcQ", "TANGGAL": "15/12/2026", "KETERANGAN": "Contoh video YouTube untuk pratinjau pemutar." }
+      ]
+    };
+
+    let currentCategory = "PERSONEL";
+    let currentTab = "NOMINATIF";
+    let currentRowsCache = [];
+    let currentFilteredRows = [];
+    let selectedUnitFilter = "";
+    let visibleLimit = 100;
+    let isLiveMode = true;
+    let savedEndpoint = DEFAULT_APPS_SCRIPT_URL;
+    let deferredInstallPrompt = null;
+
+    function getActiveScriptUrl() {
+      return (savedEndpoint && !savedEndpoint.startsWith("GVIZ:"))
+        ? savedEndpoint
+        : DEFAULT_APPS_SCRIPT_URL;
+    }
+
+    function isUnnamedHeaderKey(keyStr) {
+      const upper = String(keyStr || "").trim().toUpperCase();
+      if (!upper) return true;
+      if (upper.startsWith("_") || upper.startsWith("KOLOM_") || upper === "HEADER") return true;
+      if (/^[A-Z]{1,2}$/.test(upper)) {
+        const validShortHeaders = new Set(["NO", "ID", "NRP"]);
+        if (!validShortHeaders.has(upper)) return true;
+      }
+      return false;
+    }
+
+    function collectHeadersFromRows(rows) {
+      const headers = [];
+      const seen = new Set();
+      (rows || []).forEach(r => {
+        if (!r || typeof r !== "object") return;
+        Object.keys(r).forEach(k => {
+          const clean = String(k || "").trim();
+          if (!clean || clean.startsWith("_")) return;
+          const upper = clean.toUpperCase();
+          if (!seen.has(upper)) {
+            seen.add(upper);
+            headers.push(clean);
+          }
+        });
+      });
+      return headers;
+    }
+
+    function detectNewColumns(prevRows, nextRows) {
+      const prevSet = new Set(collectHeadersFromRows(prevRows).map(h => h.toUpperCase()));
+      if (!prevSet.size) return [];
+      return collectHeadersFromRows(nextRows).filter(h => !prevSet.has(h.toUpperCase()));
+    }
+
+    function updateSchemaBadge(newCols) {
+      const badge = document.getElementById("schemaBadge");
+      if (!badge) return;
+      if (Array.isArray(newCols) && newCols.length > 0) {
+        badge.textContent = `+${newCols.length} Kolom Baru: ${newCols.slice(0, 3).join(", ")}`;
+        badge.classList.remove("hidden");
+      } else {
+        badge.textContent = "";
+        badge.classList.add("hidden");
+      }
+    }
+
+    function isUnitRielTab(tabName) {
+      return (
+        tabName === "SENMU RIEL" ||
+        tabName === "ALPALSUS RIEL" ||
+        tabName === "MASTER RANMOR" ||
+        tabName === "RANSUS" ||
+        tabName === "CEKLIST RANSUS"
+      );
+    }
+
+    function isRanmorUnitTab(tabName) {
+      return tabName === "MASTER RANMOR" || tabName === "RANSUS" || tabName === "CEKLIST RANSUS";
+    }
+
+    function findRowUnitColumnKey(rows) {
+      if (!rows || !rows.length || currentTab === "SENMU RIEL" || currentTab === "ALPALSUS RIEL") return "";
+      const unitColCandidates = ["HAK PAKE", "HAK PAKAI", "SATUAN", "NAMA SATUAN", "KESATUAN", "SAT", "LOKASI", "PENEMPATAN"];
+      const allKeys = collectHeadersFromRows(rows);
+      for (const cand of unitColCandidates) {
+        const hitKey = allKeys.find(k => k.trim().toUpperCase() === cand);
+        if (hitKey) {
+          const sampleVals = rows.map(r => String(r[hitKey] || "").trim().toUpperCase()).filter(v => v && v !== "-");
+          const isMeasureOnly = sampleVals.length > 0 && sampleVals.every(v => ["UNIT", "BUAH", "SET", "PCK", "BTR", "DUS", "BH", "EA", "PSG", "LTR", "KG", "ROLL", "LEMBAR", "LBR"].includes(v));
+          if (!isMeasureOnly && sampleVals.length > 0) return hitKey;
+        }
+      }
+      return "";
+    }
+
+    function isMeasureUnitColumn(colHeader, rows) {
+      const upper = colHeader.trim().toUpperCase();
+      if (["SAT", "SATUAN", "SAT BRG", "SATUAN BARANG", "UOM", "SAT JML", "SATUAN JUMLAH"].includes(upper)) return true;
+      if (!rows || !rows.length) return false;
+      const vals = rows.map(r => String(r[colHeader] || "").trim().toUpperCase()).filter(v => v && v !== "-" && v !== "0");
+      if (!vals.length) return false;
+      const measureTokens = new Set(["UNIT", "BUAH", "SET", "PCK", "PACK", "BTR", "BUTIR", "DUS", "BH", "EA", "EACH", "PSG", "PASANG", "LTR", "KG", "ROLL", "LBR", "LEMBAR", "BOX", "KALENG", "BOTOL"]);
+      return vals.every(v => measureTokens.has(v));
+    }
+
+    function hasPositiveStock(val) {
+      if (val === null || val === undefined) return false;
+      const str = String(val).trim();
+      if (!str || str === "-" || str === "0") return false;
+      const num = parseFloat(str.replace(/[^0-9.,-]/g, "").replace(",", "."));
+      return !isNaN(num) ? num > 0 : true;
+    }
+
+    function populateUnitDropdown(rows) {
+      const box = document.getElementById("unitFilterBox");
+      const select = document.getElementById("unitSelect");
+      const waWrap = document.getElementById("unitWaExportWrap");
+      if (!box || !select) return;
+
+      if (!isUnitRielTab(currentTab)) {
+        box.classList.add("hidden");
+        waWrap?.classList.add("hidden");
+        selectedUnitFilter = "";
+        select.value = "";
+        return;
+      }
+
+      box.classList.remove("hidden");
+      const unitSet = new Set();
+      const rowUnitKey = findRowUnitColumnKey(rows);
+
+      if (rowUnitKey) {
+        (rows || []).forEach(r => {
+          const val = String(r[rowUnitKey] || "").trim();
+          if (val && val !== "-" && val.toUpperCase() !== rowUnitKey.toUpperCase()) unitSet.add(val);
+        });
+      } else {
+        const nonUnitHeaders = new Set([
+          "NO", "NO.", "SUS", "KODE", "NAMA BARANG", "BARANG", "NAMA MATERIIL", "NAMA ALPALSUS", "JENIS", "JENIS BARANG",
+          "MERK", "MEREK", "TYPE", "TIPE", "SPESIFIKASI", "SPEK", "KAL", "KALIBER", "SAT", "SATUAN", "SAT BRG",
+          "SATUAN BARANG", "UOM", "SAT JML", "SATUAN JUMLAH", "JML", "JUMLAH", "JUMLAH RIEL", "JUMLAH TOTAL",
+          "TOTAL", "RIEL", "TOP", "DSP", "SELISIH", "KURANG", "LEBIH", "BAIK", "B", "RR", "RB", "RUSAK RINGAN",
+          "RUSAK BERAT", "KONDISI", "KET", "KETERANGAN", "MEREK RANMOR", "NO PLAT BARU", "NO PLAT LAMA",
+          "NO REG", "NO RANGKA", "NO MESIN", "TAHUN"
+        ]);
+        const allHeaderKeys = collectHeadersFromRows(rows);
+        allHeaderKeys.forEach(k => {
+          const clean = k.trim();
+          const upper = clean.toUpperCase();
+          if (!upper || upper.startsWith("KOLOM_") || upper === "HEADER") return;
+          if (nonUnitHeaders.has(upper) || isMeasureUnitColumn(clean, rows)) return;
+          unitSet.add(clean);
+        });
+      }
+
+      const prevValue = selectedUnitFilter;
+      select.innerHTML = `<option value="">-- Semua Satuan (Tampilkan Semua Barang) --</option>`;
+      Array.from(unitSet).forEach(unitName => {
+        const opt = document.createElement("option");
+        opt.value = unitName;
+        opt.textContent = unitName;
+        select.appendChild(opt);
+      });
+
+      if (prevValue && unitSet.has(prevValue)) {
+        select.value = prevValue;
+      } else {
+        selectedUnitFilter = "";
+        select.value = "";
+      }
+      updateUnitWaExportButton();
+    }
+
+    function updateUnitWaExportButton() {
+      const waWrap = document.getElementById("unitWaExportWrap");
+      const waBtn = document.getElementById("btnSendUnitWa");
+      if (!waWrap || !waBtn) return;
+      if (isUnitRielTab(currentTab) && selectedUnitFilter) {
+        waWrap.classList.remove("hidden");
+        waBtn.textContent = `Kirim Data ${selectedUnitFilter} ke WA`;
+      } else {
+        waWrap.classList.add("hidden");
+      }
+    }
+
+    function handleUnitFilterChange() {
+      selectedUnitFilter = document.getElementById("unitSelect")?.value || "";
+      visibleLimit = 100;
+      updateUnitWaExportButton();
+      filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+    }
+
+    function sendUnitFilteredDataToWhatsApp() {
+      if (!isUnitRielTab(currentTab) || !selectedUnitFilter) return;
+      const rows = currentFilteredRows || [];
+      if (!rows.length) {
+        showToast(`Tidak ada data untuk satuan ${selectedUnitFilter}.`);
+        return;
+      }
+      const lines = [`*REKAP ${currentTab} — SATUAN ${selectedUnitFilter.toUpperCase()}*`, `Total Item: ${rows.length}`, ``];
+      rows.forEach((rawRow, idx) => {
+        const norm = normalizeRowFields(rawRow);
+        if (isRanmorUnitTab(currentTab)) {
+          const title = norm["MEREK RANMOR"] || norm["NAMA BARANG"] || norm["BARANG"] || `Unit #${idx + 1}`;
+          const plat = norm["NO PLAT BARU"] || norm["NO REG"] || "";
+          const kondisi = norm["KONDISI"] ? ` (${norm["KONDISI"]})` : "";
+          lines.push(`${idx + 1}. *${title}*${plat ? " — " + plat : ""}${kondisi}`);
+        } else {
+          lines.push(`${idx + 1}. ${norm["NAMA BARANG"] || `Item #${idx + 1}`} : *${norm["JUMLAH"] || "-"}*`);
+        }
+      });
+      window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      clearTimeout(box._timer);
+      box._timer = setTimeout(() => box.classList.remove("show"), 3600);
+    }
+
+    function updateModeBadge() {
+      const badge = document.getElementById("modeBadge");
+      if (!badge) return;
+      badge.className = isLiveMode ? "mode-badge badge-live" : "mode-badge badge-demo";
+      badge.textContent = isLiveMode ? "● Terhubung Online" : "● Mode Pratinjau / Demo";
+    }
+
+    function selectCategory(catKey, btnEl) {
+      if (!presenceDisplayName) {
+        showToast("Isi identitas (Nama & Pangkat) terlebih dahulu untuk membuka tab.");
+        openOnlineUsersModal(true);
+        return;
+      }
+      currentCategory = catKey;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const tabs = CATEGORY_TABS[catKey] || ["NOMINATIF"];
+      currentTab = tabs[0];
+      selectedUnitFilter = "";
+      updateSchemaBadge([]);
+      renderSubtabs();
+      loadTabData();
+    }
+
+    function renderSubtabs() {
+      const container = document.getElementById("subtabContainer");
+      const tabs = CATEGORY_TABS[currentCategory] || [];
+      container.innerHTML = "";
+      tabs.forEach(tabName => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "subtab-pill" + (tabName === currentTab ? " active" : "");
+        btn.textContent = tabName;
+        btn.onclick = () => {
+          if (!presenceDisplayName) {
+            showToast("Isi identitas (Nama & Pangkat) terlebih dahulu untuk membuka tab.");
+            openOnlineUsersModal(true);
+            return;
+          }
+          currentTab = tabName;
+          selectedUnitFilter = "";
+          updateSchemaBadge([]);
+          renderSubtabs();
+          loadTabData();
+        };
+        container.appendChild(btn);
+      });
+      document.getElementById("activeTabText").textContent = currentTab;
+      document.getElementById("kaporExportBox")?.classList.toggle("hidden", currentTab !== "UKURAN KAPOR STAFLOG");
+      document.getElementById("pejabatActionBox")?.classList.toggle("hidden", currentTab !== "NAMA PEJABAT");
+      document.getElementById("arsipActionBox")?.classList.toggle("hidden", currentTab !== "ARSIP");
+      document.getElementById("hotNewsActionBox")?.classList.toggle("hidden", currentTab !== "HOT NEWS");
+    }
+
+    function fetchJsonp(url, timeoutMs = 15000) {
+      return new Promise((resolve, reject) => {
+        const cbName = "cb_slog_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const script = document.createElement("script");
+        let done = false;
+        const timer = setTimeout(() => {
+          if (done) return;
+          done = true;
+          delete window[cbName];
+          script.remove();
+          reject(new Error("JSONP timeout"));
+        }, timeoutMs);
+        window[cbName] = (data) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          resolve(data);
+        };
+        const sep = url.includes("?") ? "&" : "?";
+        script.src = `${url}${sep}callback=${cbName}`;
+        script.onerror = () => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+          reject(new Error("JSONP script error"));
+        };
+        document.head.appendChild(script);
+      });
+    }
+
+    function getSheetNameCandidates(tabName) {
+      const map = {
+        "MASTER RANMOR": ["MASTER RANMOR", "RANMOR KORPASGAT", "RANMOR", "DATA RANMOR KORPASGAT"],
+        "RANSUS": ["RANSUS", "RANSUS KORPASGAT", "DATA RANSUS KORPASGAT"],
+        "CEKLIST RANSUS": ["CEKLIST RANSUS", "CHECKLIST RANSUS", "CEKLIS RANSUS"],
+        "SENMU RIEL": ["SENMU RIEL", "SENJATA & MUNISI RIEL", "SENJATA RIEL"],
+        "SENMU TOTAL": ["SENMU TOTAL", "SENJATA & MUNISI TOTAL", "SENJATA TOTAL"],
+        "ALPALSUS RIEL": ["ALPALSUS RIEL", "ALPALSUS"],
+        "ALPALSUS TOTAL": ["ALPALSUS TOTAL"]
+      };
+      return map[tabName] || [tabName];
+    }
+
+    async function fetchAppsScriptSingleName(sheetName, query) {
+      const reqUrl = `${getActiveScriptUrl()}?sheet=${encodeURIComponent(sheetName)}&q=${encodeURIComponent(query || "")}&_t=${Date.now()}`;
+      const fetchAttempt = (async () => {
+        const controller = new AbortController();
+        const t = setTimeout(() => controller.abort(), 5000);
+        try {
+          const res = await fetch(reqUrl, { redirect: "follow", cache: "no-store", signal: controller.signal });
+          const data = await res.json();
+          if (data && data.status === "ok" && Array.isArray(data.rows)) return data.rows;
+          throw new Error(data?.message || "Invalid response");
+        } finally {
+          clearTimeout(t);
+        }
+      })();
+      const jsonpAttempt = (async () => {
+        const data = await fetchJsonp(reqUrl, 5000);
+        if (data && data.status === "ok" && Array.isArray(data.rows)) return data.rows;
+        throw new Error(data?.message || "Invalid JSONP response");
+      })();
+      return Promise.any([fetchAttempt, jsonpAttempt]);
+    }
+
+    async function loadFromGoogleViz(sheetId, sheetName) {
+      const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheetName)}&_t=${Date.now()}`;
+      const res = await fetch(url, { cache: "no-store" });
+      const rawText = await res.text();
+      const jsonMatch = rawText.match(/google\.visualization\.Query\.setResponse\(([\s\S]*)\);/);
+      if (!jsonMatch) throw new Error("Format GViz tidak valid");
+      const table = JSON.parse(jsonMatch[1]).table;
+      const seenCols = new Map();
+      const cols = (table.cols || []).map((c, idx) => {
+        const rawLabel = (c.label || "").trim();
+        const base = rawLabel || `KOLOM_${idx + 1}`;
+        const upper = base.toUpperCase();
+        const count = (seenCols.get(upper) || 0) + 1;
+        seenCols.set(upper, count);
+        return count > 1 ? `${base} (${count})` : base;
+      });
+      return (table.rows || []).map(r => {
+        const obj = {};
+        cols.forEach((colName, idx) => {
+          const cell = r.c ? r.c[idx] : null;
+          obj[colName] = cell && (cell.f !== undefined && cell.f !== null ? cell.f : cell.v !== undefined && cell.v !== null ? cell.v : "");
+        });
+        return obj;
+      }).filter(obj => Object.values(obj).some(v => String(v).trim() !== ""));
+    }
+
+    async function loadTabData(forceFresh = false) {
+      const container = document.getElementById("cardsContainer");
+      const query = document.getElementById("searchInput").value.trim();
+      visibleLimit = 100;
+
+      let cachedRows = null;
+      if (!forceFresh) {
+        try {
+          const rawCache = localStorage.getItem("korpasgat_cache_" + currentTab);
+          if (rawCache) cachedRows = JSON.parse(rawCache);
+        } catch (_) {}
+      }
+
+      if (cachedRows && Array.isArray(cachedRows) && cachedRows.length > 0) {
+        currentRowsCache = cachedRows;
+        populateUnitDropdown(currentRowsCache);
+        filterAndRender(currentRowsCache, query);
+      } else {
+        container.innerHTML = `<div class="result-card"><div class="result-card-title">Memuat Data ${escapeHtml(currentTab)}...</div><div class="data-value text-[#94a3b8]">Mengambil struktur &amp; data terbaru dari server Google Sheet...</div></div>`;
+      }
+
+      const candidates = getSheetNameCandidates(currentTab);
+      let loadedRows = null;
+      for (const candName of candidates) {
+        try {
+          loadedRows = await fetchAppsScriptSingleName(candName, "");
+          if (loadedRows && loadedRows.length >= 0) break;
+        } catch (_) {}
+      }
+      if (!loadedRows) {
+        for (const candName of candidates) {
+          try {
+            loadedRows = await loadFromGoogleViz(DEFAULT_SHEET_ID, candName);
+            if (loadedRows && loadedRows.length > 0) break;
+          } catch (_) {}
+        }
+      }
+
+      if (loadedRows) {
+        const newCols = detectNewColumns(cachedRows || currentRowsCache, loadedRows);
+        isLiveMode = true;
+        updateModeBadge();
+        updateSchemaBadge(newCols);
+        currentRowsCache = loadedRows;
+        try { localStorage.setItem("korpasgat_cache_" + currentTab, JSON.stringify(loadedRows)); } catch (_) {}
+        populateUnitDropdown(currentRowsCache);
+        filterAndRender(currentRowsCache, query);
+        if (newCols.length > 0) {
+          showToast(`Kolom baru terdeteksi di ${currentTab}: ${newCols.join(", ")}`);
+        }
+      } else {
+        isLiveMode = false;
+        updateModeBadge();
+        if (!cachedRows || cachedRows.length === 0) {
+          currentRowsCache = DEMO_DATA[currentTab] || [];
+          populateUnitDropdown(currentRowsCache);
+          filterAndRender(currentRowsCache, query);
+        }
+      }
+    }
+
+    function handleSearchInput() {
+      const q = document.getElementById("searchInput").value.trim();
+      visibleLimit = 100;
+      filterAndRender(currentRowsCache, q);
+    }
+
+    function executeSearch() { handleSearchInput(); }
+
+    function clearSearch() {
+      const input = document.getElementById("searchInput");
+      if (input) input.value = "";
+      selectedUnitFilter = "";
+      const unitSelect = document.getElementById("unitSelect");
+      if (unitSelect) unitSelect.value = "";
+      updateUnitWaExportButton();
+      visibleLimit = 100;
+      filterAndRender(currentRowsCache, "");
+      if (input) input.focus();
+    }
+
+    function loadMoreRows() {
+      visibleLimit += 150;
+      renderTableRows(currentFilteredRows);
+    }
+
+    function filterAndRender(rows, query) {
+      const q = (query || "").toLowerCase().trim();
+      const rowUnitKey = isUnitRielTab(currentTab) ? findRowUnitColumnKey(rows) : "";
+      const isAlpalsusOrSenmu = ["ALPALSUS RIEL", "ALPALSUS TOTAL", "SENMU RIEL", "SENMU TOTAL"].includes(currentTab);
+      const filtered = (rows || []).filter((row) => {
+        if (currentTab === "HOT NEWS" && isHotNewsHeaderRow(row)) return false;
+        if (isAlpalsusOrSenmu && isAlpalsusSenmuHeaderRow(row)) return false;
+        if (isUnitRielTab(currentTab) && selectedUnitFilter) {
+          if (rowUnitKey) {
+            if (String(row[rowUnitKey] || "").trim().toLowerCase() !== selectedUnitFilter.toLowerCase()) return false;
+          } else if (!hasPositiveStock(row[selectedUnitFilter])) return false;
+        }
+        if (!q) return true;
+        return Object.values(row).some(v => v !== null && v !== undefined && String(v).toLowerCase().includes(q));
+      });
+      currentFilteredRows = filtered;
+      const countEl = document.getElementById("resultCountText");
+      if (countEl) countEl.textContent = `${filtered.length} data tampil`;
+      renderTableRows(filtered);
+    }
+
+    function isHotNewsHeaderRow(row) {
+      if (!row || typeof row !== "object") return false;
+      const entries = Object.entries(row);
+      const headerTokens = new Set(["JUDUL", "JUDUL VIDEO", "JUDUL BERITA", "HEADER", "NO", "NO.", "NAMA", "LINK", "LINK VIDEO", "URL", "TIPE", "TANGGAL", "TGL", "KETERANGAN", "KET"]);
+      const firstNonEmpty = entries.map(([, v]) => String(v ?? "").trim().toUpperCase()).find(v => v !== "");
+      if (!firstNonEmpty) return true;
+      const titleCandidate = String(row["JUDUL"] ?? row["JUDUL VIDEO"] ?? row["JUDUL BERITA"] ?? "").trim().toUpperCase();
+      if (titleCandidate && headerTokens.has(titleCandidate)) return true;
+      if (headerTokens.has(firstNonEmpty) && !entries.some(([, v]) => /https?:\/\//i.test(String(v ?? "")))) return true;
+      let matchHeaderCount = 0;
+      for (const [k, v] of entries) {
+        if (k.trim().toUpperCase() && k.trim().toUpperCase() === String(v ?? "").trim().toUpperCase()) matchHeaderCount++;
+      }
+      return matchHeaderCount >= 2;
+    }
+
+    function isAlpalsusSenmuHeaderRow(row) {
+      if (!row || typeof row !== "object") return false;
+      const headerTokens = new Set(["NO", "NO.", "KODE", "SUS", "NAMA BARANG", "BARANG", "NAMA ALPALSUS", "NAMA MATERIIL", "JENIS", "JENIS BARANG", "MERK", "MEREK", "TYPE", "TIPE", "KAL", "KALIBER", "SAT", "SATUAN", "JML", "JUMLAH", "JUMLAH RIEL", "JUMLAH TOTAL", "TOTAL", "RIEL", "TOP", "DSP", "SELISIH", "KONDISI", "KET", "KETERANGAN", "HEADER"]);
+      let matchHeaderCount = 0, nonEmptyCount = 0, numericCount = 0;
+      for (const [k, v] of Object.entries(row)) {
+        const valStr = String(v ?? "").trim();
+        if (!valStr || valStr === "-") continue;
+        nonEmptyCount++;
+        if (/^\d+([.,]\d+)?$/.test(valStr)) numericCount++;
+        if (headerTokens.has(valStr.toUpperCase()) || (k.trim() && valStr.toUpperCase() === k.trim().toUpperCase())) matchHeaderCount++;
+      }
+      return nonEmptyCount === 0 || (matchHeaderCount >= 2 && numericCount === 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    const WA_SVG_ICON = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.58 0 11.91-5.33 11.91-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.89 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`;
+
+    function buildWaLink(rawPhone) {
+      if (!rawPhone) return "";
+      let digits = String(rawPhone).replace(/\D/g, "");
+      if (digits.length < 7) return "";
+      if (digits.startsWith("0")) digits = "62" + digits.slice(1);
+      else if (!digits.startsWith("62")) digits = "62" + digits;
+      return `https://wa.me/${digits}`;
+    }
+
+    function extractRowPhotoInfo(row) {
+      for (const key of Object.keys(row)) {
+        if (["FOTO", "PHOTO", "IMAGE", "GAMBAR"].includes(key.trim().toUpperCase())) {
+          const rawVal = String(row[key] || "").trim();
+          if (!rawVal || rawVal === "-") continue;
+          const driveMatch = rawVal.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{15,})/);
+          if (driveMatch && driveMatch[1]) return { imgSrc: `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w400` };
+          if (rawVal.startsWith("http") || rawVal.startsWith("data:image/")) return { imgSrc: rawVal };
+        }
+      }
+      return null;
+    }
+
+    function calculateAgeFromDob(dobStr) {
+      if (!dobStr) return "-";
+      const parts = String(dobStr).trim().split(/[-/.]/);
+      if (parts.length !== 3) return "-";
+      let day, month, year;
+      if (parts[0].length === 4) { year = +parts[0]; month = +parts[1] - 1; day = +parts[2]; }
+      else { day = +parts[0]; month = +parts[1] - 1; year = +parts[2]; }
+      if (isNaN(day) || isNaN(month) || isNaN(year) || year < 1900) return "-";
+      const birth = new Date(year, month, day), today = new Date();
+      let age = today.getFullYear() - birth.getFullYear();
+      const mDiff = today.getMonth() - birth.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && today.getDate() < birth.getDate())) age--;
+      return age >= 0 && age <= 120 ? `${age} Tahun` : "-";
+    }
+
+    function normalizeRowFields(row) {
+      if (!row || typeof row !== "object") return {};
+      if (currentTab === "SENMU RIEL" || currentTab === "ALPALSUS RIEL") {
+        if (selectedUnitFilter) {
+          const entries = Object.entries(row);
+          const nameHit = ["NAMA BARANG", "NAMA ALPALSUS", "NAMA MATERIIL", "BARANG", "JENIS", "MEREK", "TYPE", "TIPE"]
+            .map(n => entries.find(([k, v]) => k.trim().toUpperCase() === n && String(v ?? "").trim() && String(v).trim() !== "-"))
+            .find(Boolean);
+          const uHit = entries.find(([k, v]) => isMeasureUnitColumn(k, currentRowsCache) && k.trim().toUpperCase() !== selectedUnitFilter.trim().toUpperCase() && String(v ?? "").trim() && String(v).trim() !== "-");
+          const qtyBase = String(row[selectedUnitFilter] ?? "").trim() || "-";
+          return { "NAMA BARANG": nameHit ? String(nameHit[1]).trim() : "-", "JUMLAH": (qtyBase !== "-" && uHit) ? `${qtyBase} ${String(uHit[1]).trim()}` : qtyBase };
+        }
+        const cleaned = {};
+        Object.entries(row).forEach(([k, v]) => {
+          const upperKey = k.trim().toUpperCase();
+          if (!upperKey || upperKey.startsWith("KOLOM_") || upperKey === "HEADER") return;
+          const valStr = String(v ?? "").trim();
+          if (valStr && valStr !== "-") cleaned[k.trim()] = valStr;
+        });
+        return cleaned;
+      }
+      if (isRanmorUnitTab(currentTab)) {
+        const cleaned = {};
+        Object.entries(row).forEach(([k, v]) => {
+          const upperKey = k.trim().toUpperCase();
+          if (!upperKey || upperKey.startsWith("KOLOM_") || upperKey === "HEADER") return;
+          const valStr = String(v ?? "").trim();
+          if (valStr && valStr !== "-") cleaned[k.trim()] = valStr;
+        });
+        return cleaned;
+      }
+      if (currentTab !== "NOMINATIF") {
+        const cleaned = {};
+        Object.entries(row).forEach(([k, v]) => {
+          const upperKey = k.trim().toUpperCase();
+          if (!upperKey || k.startsWith("_") || upperKey === "HEADER") return;
+          cleaned[k.trim()] = String(v ?? "").trim() || "-";
+        });
+        return cleaned;
+      }
+      const entries = Object.entries(row);
+      const dobEntry = entries.find(([k]) => k.trim().toUpperCase() === "TANGGAL LAHIR");
+      const existingUsia = entries.find(([k]) => k.trim().toUpperCase() === "USIA");
+      const computedUsia = (existingUsia && String(existingUsia[1] || "").trim() && existingUsia[1] !== "-") ? existingUsia[1] : calculateAgeFromDob(dobEntry ? dobEntry[1] : "");
+      const normalized = {};
+      let hasInsertedUsia = false;
+      entries.forEach(([k, v]) => {
+        const upperKey = k.trim().toUpperCase();
+        if (isUnnamedHeaderKey(k)) return;
+        if (upperKey === "USIA") { normalized["USIA"] = computedUsia; hasInsertedUsia = true; return; }
+        normalized[k.trim()] = String(v ?? "").trim() || "-";
+        if (upperKey === "TANGGAL LAHIR" && !hasInsertedUsia) { normalized["USIA"] = computedUsia; hasInsertedUsia = true; }
+      });
+      if (!hasInsertedUsia && computedUsia !== "-") normalized["USIA"] = computedUsia;
+      return normalized;
+    }
+
+    function extractRowSummary(row, idx) {
+      const titleKey = ["NAMA", "NAMA OPT/ADM LOGISTIK", "NAMA BARANG", "BARANG", "MEREK RANMOR", "PERIHAL", "JUDUL", "NAMA SATUAN", "HAK PAKAI"]
+        .find(k => row[k] && String(row[k]).trim() && String(row[k]).trim() !== "-");
+      const titleText = titleKey ? String(row[titleKey]).trim() : `${currentTab} #${idx + 1}`;
+      const subPriority = isUnitRielTab(currentTab) && selectedUnitFilter
+        ? ["JUMLAH", selectedUnitFilter]
+        : ["NAMA SATUAN", "PANGKAT", "NRP", "USIA", "JABATAN", "NO PLAT BARU", "NO REG", "KODE", "KAL", "AKHIR", "JML", "DARI", "TGL SURAT", "TGL", "NO TELEPON", "NO TELP", "CATATAN"];
+      const subParts = [];
+      for (const k of subPriority) {
+        if (k === titleKey) continue;
+        const val = String(row[k] ?? "").trim();
+        if (val && val !== "-" && !val.startsWith("http")) {
+          subParts.push(`${k}: ${val}`);
+          if (subParts.length >= 2) break;
+        }
+      }
+      return { titleKey, titleText, subtitleText: subParts.join("  •  ") || "Ketuk baris ini untuk melihat seluruh rincian kolom" };
+    }
+
+    function renderTableRows(rows) {
+      const container = document.getElementById("cardsContainer");
+      if (!rows || rows.length === 0) {
+        container.innerHTML = `<div class="result-card" style="border-left-color: var(--accent-orange);"><div class="result-card-title">Tidak Ada Data Cocok</div><div class="data-value text-[#94a3b8]">Coba ketik kata kunci lain atau tekan tombol <b>Reset</b>.</div></div>`;
+        return;
+      }
+      const sliceRows = rows.slice(0, visibleLimit);
+      const wrapper = document.createElement("div");
+      wrapper.className = "table-list-wrapper";
+      const isCompactUnitMatrixMode = (currentTab === "SENMU RIEL" || currentTab === "ALPALSUS RIEL") && Boolean(selectedUnitFilter);
+      wrapper.innerHTML = `
+        <div class="table-list-header">
+          <span>DAFTAR DATA (${escapeHtml(currentTab)}${isCompactUnitMatrixMode ? " — " + escapeHtml(selectedUnitFilter) : ""})</span>
+          <span class="text-xs bg-white/15 px-2.5 py-1 rounded-full">${isCompactUnitMatrixMode ? "Nama Barang &amp; Jumlah" : "Ketuk Baris = Rincian"}</span>
+        </div>
+        <div id="tableRowsBody"></div>
+      `;
+      const bodyEl = wrapper.querySelector("#tableRowsBody");
+
+      sliceRows.forEach((rawRow, idx) => {
+        const row = normalizeRowFields(rawRow);
+        const allEntries = Object.entries(row).filter(([k]) => k && String(k).trim() !== "");
+        if (!allEntries.some(([, v]) => String(v ?? "").trim() && String(v).trim() !== "-")) return;
+        const { titleText, subtitleText } = extractRowSummary(row, idx);
+        const isAlpalsusOrSenmuTab = ["ALPALSUS RIEL", "ALPALSUS TOTAL", "SENMU RIEL", "SENMU TOTAL"].includes(currentTab);
+        const rowNumber = (currentTab === "ARSIP" || currentTab === "HOT NEWS" || isAlpalsusOrSenmuTab) ? String(idx + 1) : (String(row["NO"] || "").trim() || String(idx + 1));
+
+        if (isCompactUnitMatrixMode) {
+          const itemEl = document.createElement("div");
+          itemEl.className = "table-row-item";
+          itemEl.innerHTML = `<div class="table-row-summary !cursor-default"><div class="flex items-center gap-2.5 min-w-0 flex-1"><span class="row-number-badge">${escapeHtml(rowNumber)}</span><div class="row-main-title min-w-0 flex-1">${escapeHtml(titleText)}</div></div><span class="flex-shrink-0 px-3 py-1 rounded-lg bg-[#162d4d] border border-[#38bdf8]/40 text-[#7dd3fc] font-extrabold text-right text-sm">${escapeHtml(row["JUMLAH"] || "-")}</span></div>`;
+          bodyEl.appendChild(itemEl);
+          return;
+        }
+
+        const photoInfo = currentTab === "HOT NEWS" ? null : extractRowPhotoInfo(row);
+        const arsipAssets = currentTab === "ARSIP" ? extractAllArsipFileAssets(rawRow) : [];
+        const arsipAsset = arsipAssets.length > 0 ? arsipAssets[0] : null;
+        const ytInfo = currentTab === "HOT NEWS" ? extractRowYouTubeInfo(row) : null;
+
+        const detailRowsHtml = allEntries
+          .filter(([k], colIdx) => {
+            const upperK = k.trim().toUpperCase();
+            if (currentTab === "HOT NEWS" && colIdx >= 2 && colIdx <= 9) return false;
+            if (currentTab === "BATA LOG SAT" && ["FOTO", "PHOTO", "IMAGE"].includes(upperK)) return false;
+            if (currentTab === "ARSIP") {
+              const rawV = String(row[k] || "").trim();
+              if (upperK.startsWith("DOKUMEN") || upperK.startsWith("KOLOM_") || rawV.startsWith("ARSIP_FILES_/") || rawV.startsWith("http") || rawV.startsWith("data:")) return false;
+            }
+            return true;
+          })
+          .map(([k, v], mappedIdx) => {
+            const valStr = String(v ?? "").trim() || "-";
+            const upperK = k.trim().toUpperCase();
+            const isUrl = valStr.startsWith("http://") || valStr.startsWith("https://");
+            const isPhotoField = ["FOTO", "PHOTO", "IMAGE"].includes(upperK);
+            const inlineWaUrl = (currentTab === "BATA LOG SAT" && (upperK.includes("TELP") || upperK.includes("TELEPON") || upperK.includes("HP") || upperK.includes("WA"))) ? buildWaLink(valStr) : "";
+            const displayLabel = currentTab === "HOT NEWS" ? (mappedIdx === 0 ? "JUDUL" : mappedIdx === 1 ? "LINK" : k) : k;
+            let valueHtml = escapeHtml(valStr);
+            if (isUrl && !isPhotoField) valueHtml = `<a href="${escapeHtml(valStr)}" target="_blank" rel="noopener noreferrer" class="underline text-[#38bdf8] break-all">Buka Dokumen / Tautan</a>`;
+            else if (inlineWaUrl) valueHtml = `<div class="flex flex-wrap items-center gap-2.5 mt-1"><span>${escapeHtml(valStr)}</span><a href="${escapeHtml(inlineWaUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#16a34a] text-white text-sm font-extrabold no-underline">${WA_SVG_ICON} Chat WA</a></div>`;
+            return `<div class="data-row"><span class="data-label">${escapeHtml(displayLabel)}</span><span class="data-value">${valueHtml}</span></div>`;
+          }).join("");
+
+        const phoneKey = Object.keys(row).find(k => /TELP|HP|WA/i.test(k));
+        const phoneVal = phoneKey ? row[phoneKey] : "";
+        const waUrl = buildWaLink(phoneVal);
+        const cleanDigits = phoneVal ? String(phoneVal).replace(/\D/g, "") : "";
+        const hasPhone = cleanDigits.length >= 7;
+
+        const actionButtonsHtml = currentTab === "ARSIP"
+          ? `<div class="mt-3 pt-3 border-t-2 border-dashed border-[#28446b] grid grid-cols-1 sm:grid-cols-3 gap-2">
+               <button type="button" class="touch-btn btn-forest w-full preview-arsip-btn">Preview File</button>
+               <button type="button" class="touch-btn w-full bg-[#16a34a] hover:bg-[#15803d] text-white border-none shadow-sm wa-arsip-btn">${WA_SVG_ICON} Kirim File ke WA</button>
+               <button type="button" class="touch-btn btn-orange w-full download-arsip-btn">Download Asli</button>
+             </div>
+             <div class="mt-2 grid grid-cols-2 gap-2">
+               <button type="button" class="touch-btn w-full bg-[#1d4ed8] hover:bg-[#1e40af] text-white border-none shadow-sm edit-arsip-btn">Edit Arsip</button>
+               <button type="button" class="touch-btn w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white border-none shadow-sm delete-row-btn">Hapus</button>
+             </div>`
+          : currentTab === "HOT NEWS"
+          ? `<div class="mt-3 pt-3 border-t-2 border-dashed border-[#28446b] grid grid-cols-1 sm:grid-cols-2 gap-2">
+               ${ytInfo ? `<a href="${escapeHtml(ytInfo.originalUrl)}" target="_blank" rel="noopener noreferrer" class="touch-btn w-full no-underline bg-[#dc2626] hover:bg-[#b91c1c] text-white border-none shadow-sm">Buka di YouTube</a>` : ""}
+               <button type="button" class="touch-btn btn-orange w-full copy-btn ${ytInfo ? "" : "sm:col-span-2"}">${WA_SVG_ICON} Salin / Kirim ke WA</button>
+             </div>
+             <div class="mt-2"><button type="button" class="touch-btn w-full bg-[#dc2626] hover:bg-[#b91c1c] text-white border-none shadow-sm delete-row-btn">Hapus</button></div>`
+          : currentTab === "NOMINATIF"
+          ? `<div class="mt-3 pt-3 border-t-2 border-dashed border-[#28446b]"><a href="${escapeHtml(buildPersonalDataWaUrl(row, titleText))}" target="_blank" rel="noopener noreferrer" class="touch-btn w-full no-underline bg-[#16a34a] text-white border-none shadow-sm">${WA_SVG_ICON} Kirim Data Pribadi ke WA</a></div>`
+          : `<div class="mt-3 pt-3 border-t-2 border-dashed border-[#28446b] flex flex-col gap-2">
+               ${currentTab === "UKURAN KAPOR STAFLOG" ? `<button type="button" class="touch-btn w-full bg-[#1d4ed8] text-white border-none shadow-sm edit-kapor-btn">Edit Ukuran Kapor Ini</button>` : ""}
+               ${currentTab === "NAMA PEJABAT" ? `<button type="button" class="touch-btn w-full bg-[#1d4ed8] text-white border-none shadow-sm edit-pejabat-btn">Edit Data Pejabat Ini</button>` : ""}
+               ${hasPhone ? `<div class="grid grid-cols-2 gap-2"><a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="touch-btn w-full no-underline bg-[#16a34a] text-white border-none">${WA_SVG_ICON} WhatsApp</a><a href="tel:${escapeHtml(cleanDigits)}" class="touch-btn btn-forest w-full no-underline">Telepon</a></div>` : ""}
+               <button type="button" class="touch-btn btn-orange w-full copy-btn">${WA_SVG_ICON} Salin untuk WhatsApp</button>
+             </div>`;
+
+        const itemEl = document.createElement("div");
+        itemEl.className = "table-row-item";
+        itemEl.innerHTML = `
+          <button type="button" class="table-row-summary" aria-expanded="false">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <span class="row-number-badge">${escapeHtml(rowNumber)}</span>
+              ${arsipAsset ? `<img src="${escapeHtml(arsipAsset.thumbUrl)}" data-arsip-path="${escapeHtml(arsipAsset.rawDocPath || arsipAsset.driveId || "")}" class="arsip-real-thumb w-11 h-11 object-cover rounded-lg border border-[#2563eb] flex-shrink-0 bg-[#0b2545]" onerror="this.src='${escapeHtml(createDocThumbnailSvgDataUrl(arsipAsset.extLabel || arsipAsset.fileName))}'" />` : ""}
+              ${photoInfo ? `<img src="${escapeHtml(photoInfo.imgSrc)}" loading="lazy" class="w-11 h-11 object-cover rounded-lg border border-[#f97316] flex-shrink-0" />` : ""}
+              ${ytInfo ? `<img src="${escapeHtml(ytInfo.thumbUrl)}" loading="lazy" class="w-14 h-10 object-cover rounded-lg border border-[#dc2626] flex-shrink-0" />` : ""}
+              <div class="min-w-0 flex-1">
+                <div class="row-main-title truncate">${escapeHtml(titleText)}</div>
+                <div class="row-sub-meta truncate">${escapeHtml(subtitleText)}</div>
+              </div>
+            </div>
+            <span class="row-chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="table-row-detail">
+            ${ytInfo ? `<div class="mb-3 rounded-xl overflow-hidden bg-black border border-[#233b5c]"><iframe class="hotnews-yt-frame w-full ${ytInfo.isShort ? "h-[420px] max-w-[260px] mx-auto block" : "aspect-video"}" src="about:blank" data-yt-embed-src="https://www.youtube.com/embed/${escapeHtml(ytInfo.videoId)}?enablejsapi=1&rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ""}
+            ${arsipAssets.length > 0 ? `<div class="mb-3 p-3 rounded-2xl bg-[#0f1e33] border-2 border-[#2563eb] space-y-2">
+              <div class="text-xs font-extrabold uppercase text-[#7dd3fc]">Lampiran File (${arsipAssets.length} file):</div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                ${arsipAssets.map((a, aIdx) => `
+                  <button type="button" data-asset-idx="${aIdx}" class="preview-arsip-thumb-btn flex flex-col items-center p-2 rounded-xl border-2 border-[#2563eb] hover:border-[#f97316] bg-[#162d4d] cursor-pointer text-left">
+                    <img src="${escapeHtml(a.thumbUrl)}" data-arsip-path="${escapeHtml(a.rawDocPath || a.driveId || "")}" class="arsip-real-thumb w-full h-24 object-cover rounded-lg mb-1.5 bg-[#0b2545]" onerror="this.src='${escapeHtml(createDocThumbnailSvgDataUrl(a.extLabel || a.fileName))}'" />
+                    <span class="text-[11px] font-extrabold text-[#f1f5f9] truncate w-full text-center">${escapeHtml(a.colLabel)}: ${escapeHtml(a.extLabel)}</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>` : ""}
+            ${photoInfo ? `<div class="mb-3 p-3 rounded-xl bg-[#0f1e33] border-2 border-[#233b5c] flex flex-col items-center"><img src="${escapeHtml(photoInfo.imgSrc)}" loading="lazy" class="w-36 h-44 object-cover rounded-xl border-2 border-[#f97316]" /></div>` : ""}
+            ${detailRowsHtml}
+            ${actionButtonsHtml}
+          </div>
+        `;
+
+        const summaryBtn = itemEl.querySelector(".table-row-summary");
+        summaryBtn.addEventListener("click", () => {
+          const isOpen = itemEl.classList.toggle("expanded");
+          summaryBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+          if (currentTab === "HOT NEWS") {
+            const clickedFrame = itemEl.querySelector("iframe.hotnews-yt-frame");
+            stopOtherHotNewsVideos(clickedFrame);
+            if (isOpen && clickedFrame) ensureHotNewsFrameReady(clickedFrame);
+          }
+        });
+
+        itemEl.querySelector(".copy-btn")?.addEventListener("click", e => { e.stopPropagation(); copyRowForWhatsApp(row, titleText); });
+        itemEl.querySelector(".edit-kapor-btn")?.addEventListener("click", e => { e.stopPropagation(); openKaporFormModal("edit", rawRow, currentRowsCache.indexOf(rawRow)); });
+        itemEl.querySelector(".edit-pejabat-btn")?.addEventListener("click", e => { e.stopPropagation(); openPejabatFormModal("edit", rawRow, currentRowsCache.indexOf(rawRow)); });
+        itemEl.querySelector(".edit-arsip-btn")?.addEventListener("click", e => { e.stopPropagation(); openArsipFormModal("edit", rawRow, currentRowsCache.indexOf(rawRow)); });
+        itemEl.querySelector(".preview-arsip-btn")?.addEventListener("click", e => { e.stopPropagation(); openArsipPreviewModal(rawRow, row, titleText, arsipAsset); });
+        itemEl.querySelectorAll(".preview-arsip-thumb-btn").forEach(btn => {
+          btn.addEventListener("click", e => {
+            e.stopPropagation();
+            const aIdx = parseInt(btn.getAttribute("data-asset-idx") || "0", 10);
+            openArsipPreviewModal(rawRow, row, titleText, arsipAssets[aIdx] || arsipAsset);
+          });
+        });
+        itemEl.querySelector(".download-arsip-btn")?.addEventListener("click", e => { e.stopPropagation(); downloadArsipOriginalFile(rawRow, row, titleText, arsipAsset); });
+        itemEl.querySelector(".wa-arsip-btn")?.addEventListener("click", e => { e.stopPropagation(); sendArsipFileToWhatsApp(rawRow, row, titleText, arsipAsset); });
+        itemEl.querySelector(".delete-row-btn")?.addEventListener("click", e => {
+          e.stopPropagation();
+          const origIndex = currentRowsCache.indexOf(rawRow);
+          openDeleteConfirmModal(rawRow, titleText, origIndex >= 0 ? origIndex : idx);
+        });
+
+        bodyEl.appendChild(itemEl);
+      });
+
+      container.innerHTML = "";
+      container.appendChild(wrapper);
+      if (currentTab === "ARSIP") hydrateRealArsipThumbnails(wrapper);
+      if (rows.length > visibleLimit) {
+        const moreBtn = document.createElement("button");
+        moreBtn.type = "button";
+        moreBtn.className = "touch-btn btn-forest w-full mt-3";
+        moreBtn.textContent = `Tampilkan 150 Data Berikutnya (Sisa ${rows.length - visibleLimit} data)`;
+        moreBtn.onclick = loadMoreRows;
+        container.appendChild(moreBtn);
+      }
+    }
+
+    function copyRowForWhatsApp(row, title) {
+      const lines = [`*${currentTab} — ${title}*`];
+      Object.entries(row).forEach(([k, v]) => lines.push(`• ${k}: ${String(v ?? "").trim() || "-"}`));
+      const ta = document.createElement("textarea");
+      ta.value = lines.join("\n");
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Rincian disalin! Siap tempel ke WhatsApp."); } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function buildPersonalDataWaUrl(row, title) {
+      const lines = [`*DATA PRIBADI*`, `*${title}*`, ``];
+      Object.entries(row).forEach(([k, v]) => lines.push(`• ${k}: ${String(v ?? "").trim() || "-"}`));
+      return `https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`;
+    }
+
+    const arsipThumbCache = {}, arsipBinaryCache = {};
+
+    function createDocThumbnailSvgDataUrl(labelText) {
+      const upper = String(labelText || "FILE").toUpperCase();
+      let bg = "#0b2545", badge = "FILE";
+      if (upper.includes("PDF")) { bg = "#7f1d1d"; badge = "PDF"; }
+      else if (upper.includes("XLS")) { bg = "#14532d"; badge = "EXCEL"; }
+      else if (upper.includes("DOC")) { bg = "#1e3a8a"; badge = "WORD"; }
+      else if (upper.includes("JPG") || upper.includes("JPEG") || upper.includes("PNG")) { bg = "#312e81"; badge = "GAMBAR"; }
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="380" viewBox="0 0 320 380"><rect width="320" height="380" rx="18" fill="${bg}"/><text x="160" y="180" text-anchor="middle" fill="#ffffff" font-family="Arial" font-weight="900" font-size="38">${escapeHtml(badge)}</text><text x="160" y="220" text-anchor="middle" fill="#fdba74" font-family="Arial" font-weight="700" font-size="16">${escapeHtml(String(labelText || "DOKUMEN").slice(0, 20))}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function extractAllArsipFileAssets(rawRow) {
+      const assets = [];
+      const localFiles = Array.isArray(rawRow._LOCAL_FILES) ? rawRow._LOCAL_FILES : [];
+
+      if (localFiles.length > 0) {
+        localFiles.forEach((lf, idx) => {
+          if (!lf || !lf.dataUrl) return;
+          const fileName = lf.fileName || `Dokumen_Arsip_${idx + 1}.pdf`;
+          const ext = (fileName.split(".").pop() || "FILE").toUpperCase();
+          assets.push({
+            colLabel: lf.colLabel || (idx === 0 ? "DOKUMEN" : `DOKUMEN ${idx + 1}`),
+            localDataUrl: lf.dataUrl,
+            fileName,
+            fileType: lf.mimeType || "",
+            extLabel: ext,
+            driveUrl: "",
+            driveId: "",
+            rawDocPath: "",
+            thumbUrl: (lf.mimeType || "").startsWith("image/") ? lf.dataUrl : createDocThumbnailSvgDataUrl(ext)
+          });
+        });
+      } else if (rawRow._LOCAL_FILE_DATA_URL) {
+        const localDataUrl = rawRow._LOCAL_FILE_DATA_URL;
+        const localFileName = rawRow._LOCAL_FILE_NAME || "Dokumen_Arsip.pdf";
+        const localFileType = rawRow._LOCAL_FILE_TYPE || "";
+        const ext = (localFileName.split(".").pop() || "FILE").toUpperCase();
+        assets.push({
+          colLabel: "DOKUMEN",
+          localDataUrl,
+          fileName: localFileName,
+          fileType: localFileType,
+          extLabel: ext,
+          driveUrl: "",
+          driveId: "",
+          rawDocPath: "",
+          thumbUrl: localFileType.startsWith("image/") ? localDataUrl : createDocThumbnailSvgDataUrl(ext)
+        });
+      }
+
+      Object.entries(rawRow || {}).forEach(([k, v]) => {
+        if (k.startsWith("_")) return;
+        const rawVal = String(v || "").trim();
+        if (!rawVal || rawVal === "-") return;
+        const upperK = k.trim().toUpperCase();
+        const isDocCol = upperK === "DOKUMEN" || upperK === "LINK" || upperK === "FILE" || upperK.startsWith("DOKUMEN");
+        const isDocVal = rawVal.includes("http") || rawVal.includes("ARSIP_FILES_/") || /\.(pdf|jpg|jpeg|png|doc|docx|xls|xlsx)/i.test(rawVal);
+        if (!isDocCol && !isDocVal) return;
+
+        const parts = rawVal.split(/[\n,;]+/).map(s => s.trim()).filter(s => s && s !== "-");
+        parts.forEach((val, partIdx) => {
+          const driveUrl = val.startsWith("http") ? val : "";
+          const rawDocPath = !val.startsWith("http") ? val : "";
+          const fileName = rawDocPath ? rawDocPath.split("/").pop() : (upperK + (parts.length > 1 ? `_${partIdx + 1}` : "") + ".pdf");
+          const driveId = (driveUrl.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{15,})/) || [])[1] || "";
+          const extMatch = fileName.match(/\.([a-z0-9]{2,5})$/i);
+          const extLabel = extMatch ? extMatch[1].toUpperCase() : (driveId ? "DRIVE" : "FILE");
+          const isImg = /\.(jpg|jpeg|png)$/i.test(fileName);
+
+          const thumbUrl = driveId
+            ? `https://drive.google.com/thumbnail?id=${driveId}&sz=w600`
+            : (arsipThumbCache[rawDocPath] || createDocThumbnailSvgDataUrl(isImg ? "JPG" : extLabel));
+
+          assets.push({
+            colLabel: parts.length > 1 ? `${k.trim()} #${partIdx + 1}` : k.trim(),
+            localDataUrl: "",
+            fileName,
+            fileType: isImg ? "image/jpeg" : "",
+            extLabel,
+            driveUrl,
+            driveId,
+            rawDocPath,
+            thumbUrl
+          });
+        });
+      });
+
+      return assets;
+    }
+
+    function extractArsipFileAsset(rawRow) {
+      const list = extractAllArsipFileAssets(rawRow);
+      return list.length > 0 ? list[0] : null;
+    }
+
+    async function fetchRealArsipFileFromScript(fileKey, mode = "thumb") {
+      if (!fileKey) return null;
+      const cacheMap = mode === "thumb" ? arsipThumbCache : arsipBinaryCache;
+      if (cacheMap[fileKey]) return cacheMap[fileKey];
+      const reqUrl = `${getActiveScriptUrl()}?action=getArsipFile&mode=${encodeURIComponent(mode)}&file=${encodeURIComponent(fileKey)}`;
+      try {
+        let data;
+        try { data = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { data = await fetchJsonp(reqUrl, 6000); }
+        if (data && data.status === "ok" && data.dataUrl) {
+          cacheMap[fileKey] = mode === "thumb" ? data.dataUrl : data;
+          return cacheMap[fileKey];
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function hydrateRealArsipThumbnails(containerEl) {
+      const paths = new Set([...containerEl.querySelectorAll("img.arsip-real-thumb[data-arsip-path]")].map(i => i.getAttribute("data-arsip-path")).filter(Boolean));
+      paths.forEach(async fileKey => {
+        const realThumbUrl = await fetchRealArsipFileFromScript(fileKey, "thumb");
+        if (realThumbUrl && realThumbUrl.startsWith("data:image/")) {
+          containerEl.querySelectorAll(`img.arsip-real-thumb[data-arsip-path="${fileKey}"]`).forEach(img => { img.src = realThumbUrl; });
+        }
+      });
+    }
+
+    function dataUrlToBlob(dataUrl) {
+      const parts = dataUrl.split(",");
+      const mime = (parts[0].match(/:(.*?);/) || [])[1] || "application/pdf";
+      const bstr = atob(parts[1]);
+      const u8 = new Uint8Array(bstr.length);
+      for (let i = 0; i < bstr.length; i++) u8[i] = bstr.charCodeAt(i);
+      return new Blob([u8], { type: mime });
+    }
+
+    async function resolveArsipBinaryFile(rawRow, cleanRow, targetAsset) {
+      const asset = targetAsset || extractArsipFileAsset(rawRow);
+      if (!asset) return null;
+      if (asset.localDataUrl) return { blob: dataUrlToBlob(asset.localDataUrl), fileName: asset.fileName, mimeType: asset.fileType || "application/pdf" };
+      const fetched = await fetchRealArsipFileFromScript(asset.rawDocPath || asset.driveId, "download");
+      return fetched && fetched.dataUrl ? { blob: dataUrlToBlob(fetched.dataUrl), fileName: fetched.fileName || asset.fileName, mimeType: fetched.mimeType || "application/pdf", driveUrl: fetched.driveUrl || asset.driveUrl } : null;
+    }
+
+    async function openArsipPreviewModal(rawRow, cleanRow, title, targetAsset) {
+      const modal = document.getElementById("arsipPreviewModal"), bodyEl = document.getElementById("arsipPreviewBody");
+      const asset = targetAsset || extractArsipFileAsset(rawRow);
+      document.getElementById("previewModalTitle").textContent = asset ? `${title} (${asset.colLabel})` : title;
+      bodyEl.innerHTML = `<div class="p-6 text-center rounded-xl bg-[#091526] border-2 border-[#233b5c]"><div class="font-extrabold text-[#93c5fd] text-lg">Memuat Preview File...</div></div>`;
+      modal.classList.remove("hidden");
+      const binaryFile = await resolveArsipBinaryFile(rawRow, cleanRow, asset);
+      const driveId = asset?.driveId || (binaryFile?.driveUrl?.match(/(?:\/d\/|[?&]id=)([a-zA-Z0-9_-]{15,})/) || [])[1] || "";
+
+      let viewerHtml = "";
+      if (binaryFile && binaryFile.mimeType.startsWith("image/")) {
+        viewerHtml = `<img src="${URL.createObjectURL(binaryFile.blob)}" class="max-h-[70vh] mx-auto rounded-lg" />`;
+      } else if (binaryFile && binaryFile.mimeType === "application/pdf") {
+        viewerHtml = `<iframe src="${URL.createObjectURL(binaryFile.blob)}#toolbar=1&navpanes=0&view=FitH" class="w-full h-[65vh] border-0 bg-white"></iframe>`;
+      } else if (driveId) {
+        viewerHtml = `<iframe src="https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview" class="w-full h-[65vh] border-0 bg-white" allow="autoplay"></iframe>`;
+      } else if (binaryFile) {
+        viewerHtml = `<div class="p-6 text-center rounded-xl bg-[#091526] border-2 border-[#233b5c] space-y-2"><div class="text-4xl">📄</div><div class="font-extrabold text-[#f1f5f9]">${escapeHtml(binaryFile.fileName)}</div><div class="text-sm text-[#94a3b8]">Format file (DOCX / XLSX) siap didownload untuk dibuka di aplikasi.</div></div>`;
+      } else {
+        viewerHtml = `<div class="p-4 text-center text-[#94a3b8]">Pratinjau tidak tersedia pada mode demo tanpa file lokal.</div>`;
+      }
+
+      bodyEl.innerHTML = `${viewerHtml}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2"><button type="button" id="modalSendWaFileBtn" class="touch-btn w-full bg-[#16a34a] text-white border-none">${WA_SVG_ICON} Kirim File ke WA</button><button type="button" id="modalDownloadAsliBtn" class="touch-btn btn-orange w-full">Download File Asli</button></div>`;
+      document.getElementById("modalSendWaFileBtn")?.addEventListener("click", () => sendArsipFileToWhatsApp(rawRow, cleanRow, title, asset));
+      document.getElementById("modalDownloadAsliBtn")?.addEventListener("click", () => downloadArsipOriginalFile(rawRow, cleanRow, title, asset));
+    }
+
+    function closeArsipPreviewModal() { document.getElementById("arsipPreviewModal")?.classList.add("hidden"); }
+
+    async function downloadArsipOriginalFile(rawRow, cleanRow, title, targetAsset) {
+      const binaryFile = await resolveArsipBinaryFile(rawRow, cleanRow, targetAsset);
+      if (!binaryFile) { showToast("File asli tidak ditemukan di mode demo."); return; }
+      const url = URL.createObjectURL(binaryFile.blob);
+      const a = document.createElement("a"); a.href = url; a.download = binaryFile.fileName;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      showToast("File asli berhasil didownload!");
+    }
+
+    async function sendArsipFileToWhatsApp(rawRow, cleanRow, title, targetAsset) {
+      const binaryFile = await resolveArsipBinaryFile(rawRow, cleanRow, targetAsset);
+      const caption = [`*ARSIP SURAT — ${title}*`, ...Object.entries(cleanRow).filter(([k]) => !k.toUpperCase().startsWith("DOKUMEN")).map(([k, v]) => `• ${k}: ${v}`)].join("\n");
+      if (binaryFile && navigator.canShare?.({ files: [new File([binaryFile.blob], binaryFile.fileName, { type: binaryFile.mimeType })] })) {
+        try { await navigator.share({ title, text: caption, files: [new File([binaryFile.blob], binaryFile.fileName, { type: binaryFile.mimeType })] }); return; } catch (_) {}
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank", "noopener,noreferrer");
+    }
+
+    let pendingArsipUploadFiles = [];
+
+    function getArsipDocColumnNames() {
+      const existingHeaders = collectHeadersFromRows(currentRowsCache || []);
+      const docCols = existingHeaders.filter(h => {
+        const u = h.trim().toUpperCase();
+        return u === "DOKUMEN" || u.startsWith("DOKUMEN ");
+      });
+      return docCols.length > 0 ? docCols : ["DOKUMEN"];
+    }
+
+    function renderArsipPendingFileList() {
+      const infoEl = document.getElementById("af_FILE_INFO");
+      const listEl = document.getElementById("af_FILE_LIST");
+      if (!infoEl || !listEl) return;
+
+      if (!pendingArsipUploadFiles.length) {
+        infoEl.textContent = "";
+        infoEl.classList.add("hidden");
+        listEl.innerHTML = "";
+        listEl.classList.add("hidden");
+        return;
+      }
+
+      const docCols = getArsipDocColumnNames();
+      infoEl.textContent = `${pendingArsipUploadFiles.length} file siap diunggah ke kolom Arsip Google Sheet:`;
+      infoEl.classList.remove("hidden");
+      listEl.classList.remove("hidden");
+      listEl.innerHTML = pendingArsipUploadFiles.map((f, idx) => {
+        const colName = docCols[idx] || (idx === 0 ? "DOKUMEN" : `DOKUMEN ${idx + 1}`);
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[#0f1e33] border border-[#2563eb]/60 text-xs sm:text-sm">
+            <div class="min-w-0 flex-1">
+              <span class="inline-block px-1.5 py-0.5 mr-1.5 rounded bg-[#1d4ed8] text-white font-extrabold text-[10px]">${escapeHtml(colName)}</span>
+              <span class="font-bold text-[#f1f5f9] truncate">${escapeHtml(f.fileName)}</span>
+              <span class="text-[#94a3b8] ml-1">(${f.sizeKb} KB)</span>
+            </div>
+            <button type="button" onclick="removePendingArsipFile(${idx})" class="w-7 h-7 rounded-lg bg-[#dc2626]/20 hover:bg-[#dc2626] text-[#fca5a5] hover:text-white font-extrabold border-none cursor-pointer flex-shrink-0" title="Hapus file ini">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function removePendingArsipFile(idx) {
+      pendingArsipUploadFiles.splice(idx, 1);
+      renderArsipPendingFileList();
+    }
+
+    function openArsipFormModal(mode = "add", rowData = null, rowIdx = -1) {
+      document.getElementById("arsipForm")?.reset();
+      document.getElementById("arsipFormMode").value = mode;
+      pendingArsipUploadFiles = [];
+      renderArsipPendingFileList();
+
+      const titleEl = document.getElementById("arsipModalTitle");
+      const submitBtn = document.getElementById("arsipSubmitBtn");
+
+      if (mode === "edit" && rowData) {
+        if (titleEl) titleEl.textContent = "Edit Arsip Surat";
+        if (submitBtn) submitBtn.textContent = "Simpan Perubahan Arsip";
+        const noVal = findRowValueByPrefix(rowData, "NO");
+        const perihalVal = findRowValueByPrefix(rowData, "PERIHAL");
+        const tglVal = findRowValueByPrefix(rowData, "TGL");
+        const dariVal = findRowValueByPrefix(rowData, "DARI");
+        document.getElementById("arsipMatchKey").value = JSON.stringify({
+          no: noVal || String(rowIdx + 1),
+          perihal: perihalVal,
+          judul: perihalVal,
+          tgl: tglVal,
+          dari: dariVal,
+          rowIdx
+        });
+        document.getElementById("af_TGL").value = tglVal;
+        document.getElementById("af_TGL_SURAT").value = findRowValueByPrefix(rowData, "TGL SURAT");
+        document.getElementById("af_DARI").value = dariVal;
+        document.getElementById("af_NO").value = noVal === "-" ? "" : noVal;
+        document.getElementById("af_PERIHAL").value = perihalVal;
+        const linkVal = findRowValueByPrefix(rowData, "LINK");
+        document.getElementById("af_DRIVE_URL").value = linkVal && linkVal !== "-" ? linkVal : "";
+      } else {
+        if (titleEl) titleEl.textContent = "Tambah Arsip Surat Baru";
+        if (submitBtn) submitBtn.textContent = "Simpan Arsip Surat";
+        document.getElementById("arsipMatchKey").value = "";
+        const now = new Date();
+        document.getElementById("af_TGL").value = `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`;
+      }
+      document.getElementById("arsipModal")?.classList.remove("hidden");
+    }
+
+    function closeArsipFormModal() { document.getElementById("arsipModal")?.classList.add("hidden"); }
+
+    function handleArsipFileChange(inputEl) {
+      const files = Array.from(inputEl.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || "");
+          pendingArsipUploadFiles.push({
+            fileName: file.name,
+            mimeType: file.type || "application/octet-stream",
+            sizeKb: Math.max(1, Math.round(file.size / 1024)),
+            dataUrl,
+            base64: dataUrl.split(",")[1] || ""
+          });
+          renderArsipPendingFileList();
+        };
+        reader.readAsDataURL(file);
+      });
+      inputEl.value = "";
+    }
+
+    async function submitArsipForm(event) {
+      event.preventDefault();
+      const mode = document.getElementById("arsipFormMode")?.value || "add";
+      const matchKey = document.getElementById("arsipMatchKey")?.value || "";
+      const btn = document.getElementById("arsipSubmitBtn");
+      if (btn) { btn.disabled = true; btn.textContent = mode === "edit" ? "Menyimpan Perubahan..." : "Menyimpan Arsip..."; }
+
+      const driveInput = document.getElementById("af_DRIVE_URL").value.trim();
+      const docCols = getArsipDocColumnNames();
+      const newArsipRow = {
+        "TGL": document.getElementById("af_TGL").value.trim(),
+        "DARI": document.getElementById("af_DARI").value.trim(),
+        "TGL SURAT": document.getElementById("af_TGL_SURAT").value.trim(),
+        "PERIHAL": document.getElementById("af_PERIHAL").value.trim(),
+        "NO": document.getElementById("af_NO").value.trim() || "-"
+      };
+
+      let existingRow = null;
+      if (mode === "edit" && matchKey) {
+        try {
+          const mk = JSON.parse(matchKey);
+          if (typeof mk.rowIdx === "number" && currentRowsCache[mk.rowIdx]) existingRow = currentRowsCache[mk.rowIdx];
+        } catch (_) {}
+      }
+
+      if (pendingArsipUploadFiles.length > 0) {
+        const mappedLocalFiles = [];
+        pendingArsipUploadFiles.forEach((f, idx) => {
+          const colName = docCols[idx] || (idx === 0 ? "DOKUMEN" : `DOKUMEN ${idx + 1}`);
+          const filePath = `ARSIP_FILES_/${f.fileName}`;
+          newArsipRow[colName] = filePath;
+          mappedLocalFiles.push({
+            colLabel: colName,
+            fileName: f.fileName,
+            mimeType: f.mimeType,
+            dataUrl: f.dataUrl
+          });
+        });
+        newArsipRow["_LOCAL_FILES"] = mappedLocalFiles;
+        newArsipRow["_LOCAL_FILE_DATA_URL"] = pendingArsipUploadFiles[0].dataUrl;
+        newArsipRow["_LOCAL_FILE_NAME"] = pendingArsipUploadFiles[0].fileName;
+        newArsipRow["_LOCAL_FILE_TYPE"] = pendingArsipUploadFiles[0].mimeType;
+      } else if (existingRow) {
+        docCols.forEach(c => { if (existingRow[c]) newArsipRow[c] = existingRow[c]; });
+        if (driveInput && !newArsipRow["DOKUMEN"]) newArsipRow["DOKUMEN"] = driveInput;
+      } else {
+        newArsipRow["DOKUMEN"] = driveInput || "-";
+      }
+      if (driveInput) newArsipRow["LINK"] = driveInput;
+
+      if (!isLiveMode) {
+        if (mode === "edit" && existingRow) {
+          const mk = JSON.parse(matchKey || "{}");
+          currentRowsCache[mk.rowIdx] = { ...existingRow, ...newArsipRow };
+        } else {
+          currentRowsCache.unshift(newArsipRow);
+        }
+        if (btn) { btn.disabled = false; btn.textContent = mode === "edit" ? "Simpan Perubahan Arsip" : "Simpan Arsip Surat"; }
+        closeArsipFormModal();
+        showToast(mode === "edit" ? "Data arsip berhasil diperbarui di pratinjau!" : `${pendingArsipUploadFiles.length || 1} berkas arsip ditambahkan ke tampilan pratinjau!`);
+        filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+        return;
+      }
+
+      const scriptUrl = getActiveScriptUrl();
+      let errMsg = "";
+      try {
+        if (pendingArsipUploadFiles.length === 0) {
+          const reqUrl = `${scriptUrl}?action=saveArsip&mode=${encodeURIComponent(mode)}&matchKey=${encodeURIComponent(matchKey)}&data=${encodeURIComponent(JSON.stringify(newArsipRow))}`;
+          let resJson = null;
+          try { resJson = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { resJson = await fetchJsonp(reqUrl, 15000); }
+          if (!resJson || resJson.status !== "ok") errMsg = resJson?.message || "Server tidak merespons sukses.";
+        } else {
+          const filesPayload = pendingArsipUploadFiles.map((f, idx) => ({
+            colName: docCols[idx] || (idx === 0 ? "DOKUMEN" : `DOKUMEN ${idx + 1}`),
+            fileName: f.fileName,
+            mimeType: f.mimeType,
+            base64: f.base64
+          }));
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "saveArsip",
+              mode,
+              matchKey,
+              data: newArsipRow,
+              file: filesPayload[0],
+              files: filesPayload
+            })
+          });
+          const text = await res.text();
+          let resJson = null;
+          try { resJson = JSON.parse(text); } catch (_) {}
+          if (!res.ok) {
+            errMsg = resJson?.message || `HTTP ${res.status} saat menyimpan arsip.`;
+          } else if (resJson && resJson.status === "error") {
+            errMsg = resJson.message || "Gagal menyimpan arsip di Google Sheet.";
+          }
+        }
+      } catch (err) {
+        errMsg = err?.message || "Gagal menghubungi Google Apps Script.";
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = mode === "edit" ? "Simpan Perubahan Arsip" : "Simpan Arsip Surat"; }
+      if (errMsg) { showToast(`Error: ${errMsg}`); return; }
+
+      closeArsipFormModal();
+      showToast(mode === "edit" ? "Perubahan arsip tersimpan! Memuat ulang data..." : "Arsip multi file tersimpan! Memuat ulang data Google Sheet...");
+      try { localStorage.removeItem("korpasgat_cache_ARSIP"); } catch (_) {}
+      await loadTabData(true);
+    }
+
+    function extractYouTubeVideoId(url) {
+      if (!url) return null;
+      const str = String(url).trim();
+      const match = str.match(/youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/i)
+        || str.match(/youtu\.be\/([a-zA-Z0-9_-]{11})/i)
+        || str.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/i)
+        || str.match(/[?&]v=([a-zA-Z0-9_-]{11})/i);
+      if (!match?.[1]) return null;
+      return { videoId: match[1], isShort: /youtube\.com\/shorts\//i.test(str), thumbUrl: `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`, originalUrl: str };
+    }
+
+    function extractRowYouTubeInfo(row) {
+      for (const val of Object.values(row || {})) {
+        const info = extractYouTubeVideoId(val);
+        if (info) return info;
+      }
+      return null;
+    }
+
+    function sendYouTubeCommand(iframeEl, funcName) {
+      try { iframeEl?.contentWindow?.postMessage(JSON.stringify({ event: "command", func: funcName, args: [] }), "*"); } catch (_) {}
+    }
+
+    function ensureHotNewsFrameReady(iframeEl) {
+      const desiredSrc = iframeEl?.getAttribute("data-yt-embed-src");
+      if (desiredSrc && iframeEl.getAttribute("src") !== desiredSrc) iframeEl.setAttribute("src", desiredSrc);
+    }
+
+    function stopOtherHotNewsVideos(activeFrame) {
+      document.querySelectorAll("iframe.hotnews-yt-frame").forEach(frame => {
+        if (frame === activeFrame) return;
+        sendYouTubeCommand(frame, "stopVideo");
+        sendYouTubeCommand(frame, "pauseVideo");
+        if (!frame.closest(".table-row-item")?.classList.contains("expanded")) frame.setAttribute("src", "about:blank");
+      });
+    }
+
+    function openHotNewsFormModal() { document.getElementById("hotNewsForm")?.reset(); document.getElementById("hotNewsModal")?.classList.remove("hidden"); }
+    function closeHotNewsFormModal() { document.getElementById("hotNewsModal")?.classList.add("hidden"); }
+
+    async function submitHotNewsForm(event) {
+      event.preventDefault();
+      const judul = document.getElementById("hn_JUDUL").value.trim(), link = document.getElementById("hn_LINK").value.trim(), keterangan = document.getElementById("hn_KETERANGAN").value.trim();
+      const ytCheck = extractYouTubeVideoId(link);
+      if (!ytCheck) { showToast("Link YouTube / Shorts tidak valid."); return; }
+      const btn = document.getElementById("hotNewsSubmitBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Menyimpan Video..."; }
+      const now = new Date();
+      const newHotNewsRow = { "JUDUL": judul, "LINK VIDEO": link, "TIPE": ytCheck.isShort ? "YouTube Shorts" : "YouTube Video", "TANGGAL": `${String(now.getDate()).padStart(2, "0")}/${String(now.getMonth() + 1).padStart(2, "0")}/${now.getFullYear()}`, "KETERANGAN": keterangan || "-" };
+
+      if (!isLiveMode) {
+        currentRowsCache.unshift(newHotNewsRow);
+        if (btn) { btn.disabled = false; btn.textContent = "Simpan Video Hot News"; }
+        closeHotNewsFormModal();
+        showToast("Video Hot News ditambahkan ke pratinjau!");
+        filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+        return;
+      }
+
+      const scriptUrl = getActiveScriptUrl();
+      const reqUrl = `${scriptUrl}?action=saveHotNews&data=${encodeURIComponent(JSON.stringify(newHotNewsRow))}`;
+      let saveRes = null, errMsg = "";
+      try {
+        try {
+          const res = await fetch(scriptUrl, { method: "POST", redirect: "follow", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "saveHotNews", data: newHotNewsRow }) });
+          saveRes = JSON.parse(await res.text());
+        } catch (_) {
+          try { saveRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { saveRes = await fetchJsonp(reqUrl, 12000); }
+        }
+        if (!saveRes || saveRes.status !== "ok") errMsg = saveRes?.message || "Server Google Apps Script tidak mengembalikan status ok.";
+      } catch (err) {
+        errMsg = err?.message || "Gagal terhubung ke Google Sheet.";
+      }
+
+      if (btn) { btn.disabled = false; btn.textContent = "Simpan Video Hot News"; }
+      if (errMsg) { showToast(`Error: ${errMsg}`); return; }
+
+      closeHotNewsFormModal();
+      showToast("Video Hot News berhasil tersimpan di Google Sheet!");
+      try { localStorage.removeItem("korpasgat_cache_HOT NEWS"); } catch (_) {}
+      await loadTabData(true);
+    }
+
+    function findRowValueByPrefix(rowObj, prefix) {
+      const upperPrefix = prefix.trim().toUpperCase();
+      const key = Object.keys(rowObj || {}).find(k => k.trim().toUpperCase() === upperPrefix || k.trim().toUpperCase().startsWith(upperPrefix));
+      return key ? String(rowObj[key] ?? "").trim() : "";
+    }
+
+    function getNextKaporNo() {
+      const nums = (currentRowsCache || [])
+        .map(r => parseInt(String(findRowValueByPrefix(r, "NO")).replace(/\D/g, ""), 10))
+        .filter(n => !isNaN(n) && n > 0);
+      return nums.length > 0 ? String(Math.max(...nums) + 1) : String((currentRowsCache || []).length + 1);
+    }
+
+    function openKaporFormModal(mode, rowData, rowIdx) {
+      document.getElementById("kaporFormMode").value = mode;
+      document.getElementById("kaporModalTitle").textContent = mode === "add" ? "Tambah Data Kapor Personel" : "Edit Ukuran Kapor";
+      if (mode === "edit" && rowData) {
+        const existingNo = findRowValueByPrefix(rowData, "NO") || String(rowIdx + 1);
+        document.getElementById("kf_NO").value = existingNo;
+        document.getElementById("kaporMatchKey").value = JSON.stringify({
+          no: existingNo,
+          nrp: findRowValueByPrefix(rowData, "NRP"),
+          nama: findRowValueByPrefix(rowData, "NAMA"),
+          rowIdx
+        });
+        ["NAMA", "PANGKAT", "NRP", "JABATAN", "NO TELP", "TUTUP KEPALA", "BAJU PDH", "CELANA PDH", "T-SHIRT", "PDL TNI", "PAKAIAN OLGA", "TUTUP KAKI", "SEPATU PDL"].forEach(f => {
+          const el = document.getElementById("kf_" + f.replace(/[^A-Z0-9]/gi, "_"));
+          if (el) el.value = findRowValueByPrefix(rowData, f);
+        });
+      } else {
+        document.getElementById("kaporForm")?.reset();
+        document.getElementById("kf_NO").value = getNextKaporNo();
+        document.getElementById("kaporMatchKey").value = "";
+      }
+      document.getElementById("kaporModal")?.classList.remove("hidden");
+    }
+    function closeKaporFormModal() { document.getElementById("kaporModal")?.classList.add("hidden"); }
+
+    async function submitKaporForm(event) {
+      event.preventDefault();
+      const mode = document.getElementById("kaporFormMode").value;
+      const matchKey = document.getElementById("kaporMatchKey").value;
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+
+      let finalNo = val("kf_NO");
+      if (!finalNo) {
+        if (mode === "edit" && matchKey) {
+          try {
+            const mk = JSON.parse(matchKey);
+            finalNo = mk.no || String((mk.rowIdx ?? 0) + 1);
+          } catch (_) {
+            finalNo = "1";
+          }
+        } else {
+          finalNo = getNextKaporNo();
+        }
+      }
+
+      const payloadData = {
+        "NO": finalNo,
+        "NAMA": val("kf_NAMA"),
+        "PANGKAT": val("kf_PANGKAT"),
+        "NRP": val("kf_NRP"),
+        "JABATAN": val("kf_JABATAN"),
+        "NO TELP": val("kf_NO_TELP"),
+        "TUTUP KEPALA": val("kf_TUTUP_KEPALA"),
+        "BAJU PDH": val("kf_BAJU_PDH"),
+        "CELANA PDH": val("kf_CELANA_PDH"),
+        "T-SHIRT": val("kf_T_SHIRT"),
+        "PDL TNI": val("kf_PDL_TNI"),
+        "PAKAIAN OLGA": val("kf_PAKAIAN_OLGA"),
+        "TUTUP KAKI": val("kf_TUTUP_KAKI"),
+        "SEPATU PDL": val("kf_SEPATU_PDL")
+      };
+
+      if (!isLiveMode) {
+        if (mode === "add") {
+          currentRowsCache.push(payloadData);
+        } else {
+          const mk = JSON.parse(matchKey || "{}");
+          if (typeof mk.rowIdx === "number" && currentRowsCache[mk.rowIdx]) {
+            currentRowsCache[mk.rowIdx] = { ...currentRowsCache[mk.rowIdx], ...payloadData };
+          }
+        }
+        closeKaporFormModal();
+        showToast("Data Kapor diperbarui di mode pratinjau!");
+        filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+        return;
+      }
+
+      const reqUrl = `${getActiveScriptUrl()}?action=saveKapor&mode=${encodeURIComponent(mode)}&matchKey=${encodeURIComponent(matchKey)}&data=${encodeURIComponent(JSON.stringify(payloadData))}`;
+      try {
+        let saveRes;
+        try { saveRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { saveRes = await fetchJsonp(reqUrl, 12000); }
+        if (saveRes?.status === "error") { showToast(`Error: ${saveRes.message}`); return; }
+        closeKaporFormModal();
+        showToast("Data Kapor berhasil diperbarui!");
+        await loadTabData(true);
+      } catch (_) {
+        showToast("Gagal menyinkronkan data Kapor.");
+      }
+    }
+
+    function openPejabatFormModal(mode, rowData, rowIdx) {
+      document.getElementById("pejabatFormMode").value = mode;
+      document.getElementById("pejabatModalTitle").textContent = mode === "add" ? "Tambah Nama Pejabat Baru" : "Edit Data Nama Pejabat";
+      if (mode === "edit" && rowData) {
+        const noVal = findRowValueByPrefix(rowData, "NO") || String(rowIdx + 1), nama = findRowValueByPrefix(rowData, "NAMA");
+        document.getElementById("pejabatMatchKey").value = JSON.stringify({ no: noVal, nama, rowIdx });
+        document.getElementById("pf_NO").value = noVal;
+        document.getElementById("pf_NAMA").value = nama;
+        document.getElementById("pf_PANGKAT").value = findRowValueByPrefix(rowData, "PANGKAT");
+        document.getElementById("pf_JABATAN").value = findRowValueByPrefix(rowData, "JABATAN");
+        document.getElementById("pf_NOMOR_LEGALITAS").value = findRowValueByPrefix(rowData, "NOMOR LEGALITAS");
+        document.getElementById("pf_TAHUN").value = findRowValueByPrefix(rowData, "TAHUN");
+      } else { document.getElementById("pejabatForm")?.reset(); document.getElementById("pejabatMatchKey").value = ""; }
+      document.getElementById("pejabatModal")?.classList.remove("hidden");
+    }
+    function closePejabatFormModal() { document.getElementById("pejabatModal")?.classList.add("hidden"); }
+
+    async function submitPejabatForm(event) {
+      event.preventDefault();
+      const mode = document.getElementById("pejabatFormMode").value, matchKey = document.getElementById("pejabatMatchKey").value;
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+      const payloadData = {
+        "NO": val("pf_NO"),
+        "NAMA": val("pf_NAMA"),
+        "PANGKAT": val("pf_PANGKAT"),
+        "JABATAN": val("pf_JABATAN"),
+        "NOMOR LEGALITAS": val("pf_NOMOR_LEGALITAS"),
+        "TAHUN": val("pf_TAHUN")
+      };
+
+      if (!isLiveMode) {
+        if (mode === "add") currentRowsCache.push(payloadData);
+        else {
+          const mk = JSON.parse(matchKey || "{}");
+          if (typeof mk.rowIdx === "number" && currentRowsCache[mk.rowIdx]) currentRowsCache[mk.rowIdx] = { ...currentRowsCache[mk.rowIdx], ...payloadData };
+        }
+        closePejabatFormModal(); showToast("Data Pejabat diperbarui di mode pratinjau!"); filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim()); return;
+      }
+
+      const reqUrl = `${getActiveScriptUrl()}?action=savePejabat&mode=${encodeURIComponent(mode)}&matchKey=${encodeURIComponent(matchKey)}&data=${encodeURIComponent(JSON.stringify(payloadData))}`;
+      try {
+        let saveRes;
+        try { saveRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { saveRes = await fetchJsonp(reqUrl, 9000); }
+        if (saveRes?.status === "error") showToast(`Error: ${saveRes.message}`);
+        else { closePejabatFormModal(); showToast("Data Pejabat berhasil diperbarui!"); await loadTabData(true); }
+      } catch (_) { showToast("Gagal menyinkronkan data pejabat."); }
+    }
+
+    let pendingDeletePayload = null;
+    function openDeleteConfirmModal(rawRow, titleText, origIdx) {
+      if (currentTab !== "HOT NEWS" && currentTab !== "ARSIP") return;
+      pendingDeletePayload = { rawRow, origIdx, sheet: currentTab, matchKey: { no: findRowValueByPrefix(rawRow, "NO") || String(origIdx + 1), nrp: findRowValueByPrefix(rawRow, "NRP"), nama: findRowValueByPrefix(rawRow, "NAMA"), judul: findRowValueByPrefix(rawRow, "JUDUL") || findRowValueByPrefix(rawRow, "PERIHAL") || titleText, rowIdx: origIdx } };
+      document.getElementById("deleteModalTabName").textContent = currentTab;
+      document.getElementById("deleteModalItemTitle").textContent = titleText;
+      document.getElementById("deleteConfirmModal")?.classList.remove("hidden");
+    }
+    function closeDeleteConfirmModal() { document.getElementById("deleteConfirmModal")?.classList.add("hidden"); pendingDeletePayload = null; }
+
+    async function executeDeleteRow() {
+      if (!pendingDeletePayload) return;
+      const btn = document.getElementById("confirmDeleteBtn");
+      const { rawRow, origIdx, sheet, matchKey } = pendingDeletePayload;
+      if (isLiveMode) {
+        if (btn) { btn.disabled = true; btn.textContent = "Menghapus..."; }
+        const reqUrl = `${getActiveScriptUrl()}?action=deleteRow&sheet=${encodeURIComponent(sheet)}&matchKey=${encodeURIComponent(JSON.stringify(matchKey))}`;
+        let delRes = null;
+        try {
+          try { delRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { delRes = await fetchJsonp(reqUrl, 9000); }
+        } catch (err) {
+          if (btn) { btn.disabled = false; btn.textContent = "Ya, Hapus dari Google Sheet"; }
+          showToast(`Gagal menghapus di Google Sheet: ${err?.message || "gangguan jaringan"}`);
+          return;
+        }
+        if (btn) { btn.disabled = false; btn.textContent = "Ya, Hapus dari Google Sheet"; }
+        if (!delRes || delRes.status !== "ok") {
+          showToast(`Error: ${delRes?.message || "Penghapusan ditolak server."}`);
+          return;
+        }
+      }
+      const idxToRemove = currentRowsCache.indexOf(rawRow);
+      if (idxToRemove >= 0) currentRowsCache.splice(idxToRemove, 1);
+      else if (origIdx >= 0) currentRowsCache.splice(origIdx, 1);
+      try { localStorage.setItem("korpasgat_cache_" + sheet, JSON.stringify(currentRowsCache)); } catch (_) {}
+      closeDeleteConfirmModal();
+      showToast("Data berhasil dihapus!");
+      filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+    }
+
+    function buildCleanKaporExportData() {
+      const sourceRows = (currentFilteredRows?.length) ? currentFilteredRows : currentRowsCache;
+      const headerSet = new Set();
+      const rows = (sourceRows || []).map(r => { const n = normalizeRowFields(r); Object.keys(n).forEach(k => headerSet.add(k)); return n; });
+      return { headers: [...headerSet], rows };
+    }
+
+    function exportKaporExcel() {
+      const { headers, rows } = buildCleanKaporExportData();
+      if (!rows.length) { showToast("Tidak ada data Kapor."); return; }
+      const html = `<table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${headers.map(h => `<td>${escapeHtml(r[h] || "-")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      const blob = new Blob([html], { type: "application/vnd.ms-excel;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = `UKURAN_KAPOR_STAFLOG.xls`; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportKaporPdf() {
+      const { headers, rows } = buildCleanKaporExportData();
+      if (!rows.length) { showToast("Tidak ada data Kapor."); return; }
+      const w = window.open("", "_blank");
+      if (!w) return;
+      w.document.write(`<html><head><style>@page{size:landscape;margin:10mm}table{width:100%;border-collapse:collapse}th,td{border:1px solid #333;padding:5px;font-size:11px}th{background:#0b2545;color:#fff}</style></head><body><h2>REKAP UKURAN KAPOR STAFLOG</h2><table><thead><tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${headers.map(h => `<td>${escapeHtml(r[h] || "-")}</td>`).join("")}</tr>`).join("")}</tbody></table><script>window.onload=()=>window.print()<\/script></body></html>`);
+      w.document.close();
+    }
+
+    function setupMobilePwa() {
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+      });
+    }
+
+    async function triggerInstallPwa() {
+      if (deferredInstallPrompt) { deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; return; }
+      document.getElementById("installGuideModal")?.classList.remove("hidden");
+    }
+
+    function closeInstallGuideModal() { document.getElementById("installGuideModal")?.classList.add("hidden"); }
+
+    const PRESENCE_STORAGE_KEY = "slog_korpasgat_presence_identity";
+    let presenceUserId = "";
+    let presenceDisplayName = "";
+    let presenceRank = "";
+    let presenceRawName = "";
+    let presenceNrp = "";
+    let presenceUnit = "";
+    let presenceDeviceName = "";
+    let presenceList = [];
+    let presenceHeartbeatTimer = null;
+    let presenceSyncHandler = null;
+
+    function detectDeviceLabel() {
+      const ua = navigator.userAgent || "";
+      if (/iPhone/i.test(ua)) return "iPhone";
+      if (/iPad/i.test(ua)) return "iPad";
+      if (/Android/i.test(ua)) {
+        const modelMatch = ua.match(/Android\s[\d.]+;\s*([^;)]+)/i);
+        const rawModel = modelMatch && modelMatch[1] ? modelMatch[1].replace(/\s*Build.*$/i, "").trim() : "";
+        return rawModel && rawModel.toLowerCase() !== "k" ? `Android (${rawModel})` : "HP Android";
+      }
+      if (/Windows/i.test(ua)) return "PC Windows";
+      if (/Macintosh|Mac OS/i.test(ua)) return "Mac";
+      if (/Linux/i.test(ua)) return "Linux";
+      return "Perangkat Web";
+    }
+
+    function normalizeIdentityText(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+    }
+
+    async function getNominatifRowsForVerification() {
+      if (currentTab === "NOMINATIF" && Array.isArray(currentRowsCache) && currentRowsCache.length > 0 && isLiveMode) {
+        return currentRowsCache;
+      }
+      try {
+        const rawCache = localStorage.getItem("korpasgat_cache_NOMINATIF");
+        if (rawCache) {
+          const parsed = JSON.parse(rawCache);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (_) {}
+      try {
+        const rows = await fetchAppsScriptSingleName("NOMINATIF", "");
+        if (Array.isArray(rows) && rows.length > 0) {
+          try { localStorage.setItem("korpasgat_cache_NOMINATIF", JSON.stringify(rows)); } catch (_) {}
+          return rows;
+        }
+      } catch (_) {}
+      try {
+        const rows = await loadFromGoogleViz(DEFAULT_SHEET_ID, "NOMINATIF");
+        if (Array.isArray(rows) && rows.length > 0) {
+          try { localStorage.setItem("korpasgat_cache_NOMINATIF", JSON.stringify(rows)); } catch (_) {}
+          return rows;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function togglePresenceIdentityForm(showForm) {
+      const formWrap = document.getElementById("presenceIdentityFormWrap");
+      const summaryWrap = document.getElementById("presenceIdentitySummary");
+      const cancelBtn = document.getElementById("cancelPresenceEditBtn");
+      const hasVerified = Boolean(presenceDisplayName);
+      if (showForm || !hasVerified) {
+        formWrap?.classList.remove("hidden");
+        summaryWrap?.classList.add("hidden");
+        cancelBtn?.classList.toggle("hidden", !hasVerified);
+      } else {
+        formWrap?.classList.add("hidden");
+        summaryWrap?.classList.remove("hidden");
+        const sumName = document.getElementById("presenceSummaryName");
+        const sumMeta = document.getElementById("presenceSummaryMeta");
+        if (sumName) sumName.textContent = presenceDisplayName;
+        if (sumMeta) sumMeta.textContent = `${presenceUnit || "-"} • ${presenceDeviceName || detectDeviceLabel()}`;
+      }
+    }
+
+    function loadSavedPresenceIdentity() {
+      presenceDeviceName = detectDeviceLabel();
+      try {
+        const raw = localStorage.getItem(PRESENCE_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && parsed.verified) {
+          presenceRank = String(parsed.rank || "").trim();
+          presenceRawName = String(parsed.rawName || "").trim();
+          presenceNrp = String(parsed.nrp || "").trim();
+          presenceDisplayName = String(parsed.name || "").trim();
+          presenceUnit = String(parsed.unit || "").trim();
+        }
+      } catch (_) {}
+    }
+
+    function openOnlineUsersModal(forceLock = false) {
+      presenceDeviceName = detectDeviceLabel();
+      const rankEl = document.getElementById("presenceRankInput");
+      const nrpEl = document.getElementById("presenceNrpInput");
+      const nameEl = document.getElementById("presenceNameInput");
+      const devPreview = document.getElementById("presenceDevicePreview");
+      const lockBanner = document.getElementById("presenceLockBanner");
+      const headerClose = document.getElementById("onlineModalHeaderCloseBtn");
+      const footerClose = document.getElementById("onlineModalFooterCloseBtn");
+      const isLocked = forceLock || !presenceDisplayName;
+      if (rankEl) rankEl.value = presenceRank || "";
+      if (nrpEl) nrpEl.value = presenceNrp || "";
+      if (nameEl) nameEl.value = presenceRawName || "";
+      if (devPreview) devPreview.textContent = `Perangkat terdeteksi: ${presenceDeviceName}`;
+      lockBanner?.classList.toggle("hidden", !isLocked);
+      headerClose?.classList.toggle("hidden", isLocked);
+      footerClose?.classList.toggle("hidden", isLocked);
+      togglePresenceIdentityForm(isLocked);
+      renderOnlineUsersList();
+      document.getElementById("onlineUsersModal")?.classList.remove("hidden");
+    }
+
+    function closeOnlineUsersModal() {
+      if (!presenceDisplayName) {
+        showToast("Identitas belum terverifikasi. Isi Pangkat, Nama & NRP sesuai Nominatif.");
+        return;
+      }
+      document.getElementById("onlineUsersModal")?.classList.add("hidden");
+    }
+
+    async function saveMyPresenceIdentity() {
+      const rankVal = (document.getElementById("presenceRankInput")?.value || "").trim();
+      const nrpVal = (document.getElementById("presenceNrpInput")?.value || "").trim();
+      const nameVal = (document.getElementById("presenceNameInput")?.value || "").trim();
+      const btn = document.getElementById("savePresenceBtn");
+      if (!rankVal || !nrpVal || !nameVal) {
+        showToast("Pangkat, NRP, dan Nama Lengkap wajib diisi semua.");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Memverifikasi ke Nominatif...";
+      }
+
+      const nomRows = await getNominatifRowsForVerification();
+      if (!nomRows || !nomRows.length) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Verifikasi & Simpan Identitas";
+        }
+        showToast("Gagal memuat data NOMINATIF dari server. Pastikan internet aktif atau buka lewat link web (bukan file://).");
+        return;
+      }
+      const inputRankNorm = normalizeIdentityText(rankVal);
+      const inputNrpNorm = nrpVal.replace(/\D/g, "");
+      const inputNameNorm = normalizeIdentityText(nameVal);
+
+      const matchedRow = (nomRows || []).find((r) => {
+        if (!r || typeof r !== "object") return false;
+        const rowRank = normalizeIdentityText(findRowValueByPrefix(r, "PANGKAT"));
+        const rowNrp = findRowValueByPrefix(r, "NRP").replace(/\D/g, "");
+        const rowName = normalizeIdentityText(findRowValueByPrefix(r, "NAMA"));
+        const nrpOk = Boolean(inputNrpNorm && rowNrp && inputNrpNorm === rowNrp);
+        const rankOk = Boolean(inputRankNorm && rowRank && (rowRank.includes(inputRankNorm) || inputRankNorm.includes(rowRank)));
+        const nameOk = Boolean(inputNameNorm && rowName && (rowName.includes(inputNameNorm) || inputNameNorm.includes(rowName)));
+        return nrpOk && rankOk && nameOk;
+      });
+
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Verifikasi & Simpan Identitas";
+      }
+
+      if (!matchedRow) {
+        showToast("Ditolak! Pangkat, Nama, atau NRP tidak cocok dengan data NOMINATIF.");
+        return;
+      }
+
+      const officialRank = findRowValueByPrefix(matchedRow, "PANGKAT") || rankVal;
+      const officialName = findRowValueByPrefix(matchedRow, "NAMA") || nameVal;
+      const officialNrp = findRowValueByPrefix(matchedRow, "NRP") || nrpVal;
+      const officialUnit = findRowValueByPrefix(matchedRow, "SATUAN") || "-";
+
+      presenceRank = officialRank;
+      presenceRawName = officialName;
+      presenceNrp = officialNrp;
+      presenceDisplayName = `${officialRank} ${officialName}`.trim();
+      presenceUnit = `${officialUnit} • NRP ${officialNrp}`;
+      presenceDeviceName = detectDeviceLabel();
+
+      try {
+        localStorage.setItem(PRESENCE_STORAGE_KEY, JSON.stringify({
+          verified: true,
+          rank: presenceRank,
+          rawName: presenceRawName,
+          nrp: presenceNrp,
+          name: presenceDisplayName,
+          unit: presenceUnit
+        }));
+      } catch (_) {}
+
+      document.getElementById("presenceLockBanner")?.classList.add("hidden");
+      document.getElementById("onlineModalHeaderCloseBtn")?.classList.remove("hidden");
+      document.getElementById("onlineModalFooterCloseBtn")?.classList.remove("hidden");
+      togglePresenceIdentityForm(false);
+
+      if (typeof presenceSyncHandler === "function") {
+        presenceSyncHandler();
+      } else {
+        updateLocalPresenceFallback();
+      }
+      showToast(`Identitas disetujui: ${presenceDisplayName}`);
+      renderOnlineUsersList();
+    }
+
+    function formatRelativeActiveTime(tsMs) {
+      const diffSec = Math.max(0, Math.floor((Date.now() - Number(tsMs || 0)) / 1000));
+      if (diffSec < 20) return "Baru saja";
+      if (diffSec < 60) return `${diffSec} dtk lalu`;
+      return `${Math.floor(diffSec / 60)} mnt lalu`;
+    }
+
+    function updateLocalPresenceFallback() {
+      if (!presenceUserId) {
+        presenceUserId = "usr-" + Math.random().toString(36).slice(2, 10);
+      }
+      presenceList = [{
+        userId: presenceUserId,
+        name: presenceDisplayName || "Pengguna (Belum Verifikasi)",
+        unit: presenceUnit || "-",
+        device: presenceDeviceName || detectDeviceLabel(),
+        activeTab: currentTab || "NOMINATIF",
+        lastSeen: Date.now()
+      }];
+      renderOnlineUsersList();
+    }
+
+    function renderOnlineUsersList() {
+      const count = presenceList.length || 1;
+      const badgeText = document.getElementById("onlineCountText");
+      const modalCount = document.getElementById("onlineModalCountText");
+      const listEl = document.getElementById("onlineUsersList");
+
+      if (badgeText) badgeText.textContent = `${count} Online`;
+      if (modalCount) modalCount.textContent = `${count} orang`;
+      if (!listEl) return;
+
+      const sorted = [...presenceList].sort((a, b) => Number(b.lastSeen || 0) - Number(a.lastSeen || 0));
+      listEl.innerHTML = sorted.map(u => {
+        const isMe = u.userId === presenceUserId;
+        const safeName = escapeHtml(u.name || "Pengguna Anonim");
+        const safeUnit = escapeHtml(u.unit || "-");
+        const safeTab = escapeHtml(u.activeTab || "-");
+        const safeDevice = escapeHtml(u.device || "-");
+        const relTime = formatRelativeActiveTime(u.lastSeen);
+        return `
+          <div class="p-3 rounded-xl bg-[#13253e] border ${isMe ? "border-emerald-400/70" : "border-[#233b5c]"} flex items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 flex-shrink-0"></span>
+                <span class="font-extrabold text-sm text-[#f8fafc] truncate">${safeName}</span>
+                ${isMe ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">Anda</span>` : ""}
+              </div>
+              <div class="text-xs font-semibold text-[#93c5fd] mt-0.5 truncate">${safeUnit} • Tab: ${safeTab}</div>
+              <div class="text-[11px] font-semibold text-[#94a3b8] mt-0.5 truncate">Perangkat: ${safeDevice}</div>
+            </div>
+            <span class="text-[11px] font-bold text-[#94a3b8] whitespace-nowrap">${escapeHtml(relTime)}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.onload = function () {
+      setupMobilePwa();
+      updateModeBadge();
+      renderSubtabs();
+      loadTabData();
+      loadSavedPresenceIdentity();
+      if (!presenceUserId) {
+        let savedUid = "";
+        try { savedUid = localStorage.getItem("slog_korpasgat_uid") || ""; } catch (_) {}
+        if (!savedUid) {
+          savedUid = "usr-" + Math.random().toString(36).slice(2, 10) + "-" + Date.now().toString(36);
+          try { localStorage.setItem("slog_korpasgat_uid", savedUid); } catch (_) {}
+        }
+        presenceUserId = savedUid;
+      }
+      updateLocalPresenceFallback();
+      initAppsScriptPresence();
+      if (!presenceDisplayName) {
+        openOnlineUsersModal(true);
+      }
+    };
+
+    async function syncAppsScriptPresence() {
+      if (!presenceUserId) return;
+      const scriptUrl = getActiveScriptUrl();
+      const params = new URLSearchParams({
+        action: "presence",
+        userId: presenceUserId,
+        name: presenceDisplayName || "Pengguna (Belum Verifikasi)",
+        unit: presenceUnit || "-",
+        device: presenceDeviceName || detectDeviceLabel(),
+        activeTab: typeof currentTab !== "undefined" ? currentTab : "NOMINATIF",
+        _t: String(Date.now())
+      });
+      const reqUrl = `${scriptUrl}?${params.toString()}`;
+      try {
+        let data = null;
+        try {
+          data = await (await fetch(reqUrl, { redirect: "follow", cache: "no-store" })).json();
+        } catch (_) {
+          data = await fetchJsonp(reqUrl, 10000);
+        }
+        if (data && data.status === "ok" && Array.isArray(data.users) && data.users.length > 0) {
+          presenceList = data.users;
+          renderOnlineUsersList();
+        }
+      } catch (_) {}
+    }
+
+    function initAppsScriptPresence() {
+      presenceSyncHandler = syncAppsScriptPresence;
+      syncAppsScriptPresence();
+      if (presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
+      presenceHeartbeatTimer = setInterval(syncAppsScriptPresence, 20000);
+    }
+  </script>
+
+  <!-- Sinkronisasi Kehadiran Online Real-Time Antar Perangkat -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "slog-korpasgat-app";
+    let db = null;
+    let auth = null;
+
+    async function initRealtimePresence() {
+      try {
+        if (typeof __firebase_config === "undefined") {
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        const user = auth.currentUser;
+        if (!user) return;
+        presenceUserId = user.uid;
+
+        const presenceDocRef = doc(db, "artifacts", appId, "public", "data", "online_presence", user.uid);
+        const presenceColRef = collection(db, "artifacts", appId, "public", "data", "online_presence");
+
+        const sendHeartbeat = async () => {
+          if (!auth.currentUser) return;
+          try {
+            await setDoc(presenceDocRef, {
+              userId: user.uid,
+              name: presenceDisplayName || "Pengguna (Belum Verifikasi)",
+              unit: presenceUnit || "-",
+              device: presenceDeviceName || detectDeviceLabel(),
+              activeTab: typeof currentTab !== "undefined" ? currentTab : "NOMINATIF",
+              lastSeen: Date.now()
+            }, { merge: true });
+          } catch (_) {}
+        };
+
+        presenceSyncHandler = sendHeartbeat;
+        await sendHeartbeat();
+
+        if (presenceHeartbeatTimer) clearInterval(presenceHeartbeatTimer);
+        presenceHeartbeatTimer = setInterval(sendHeartbeat, 25000);
+
+        onSnapshot(
+          presenceColRef,
+          (snapshot) => {
+            const now = Date.now();
+            const activeThresholdMs = 2 * 60 * 1000;
+            const list = [];
+            snapshot.forEach((docSnap) => {
+              const data = docSnap.data();
+              if (data && now - Number(data.lastSeen || 0) <= activeThresholdMs) {
+                list.push(data);
+              }
+            });
+            presenceList = list.length > 0 ? list : [{
+              userId: user.uid,
+              name: presenceDisplayName || "Pengguna (Belum Verifikasi)",
+              unit: presenceUnit || "-",
+              device: presenceDeviceName || detectDeviceLabel(),
+              activeTab: typeof currentTab !== "undefined" ? currentTab : "NOMINATIF",
+              lastSeen: now
+            }];
+            renderOnlineUsersList();
+          },
+          () => {
+            updateLocalPresenceFallback();
+          }
+        );
+      } catch (_) {
+        updateLocalPresenceFallback();
+      }
+    }
+
+    initRealtimePresence();
+  </script>
+</body>
+</html>
