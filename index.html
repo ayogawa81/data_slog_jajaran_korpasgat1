@@ -680,11 +680,38 @@
         <select id="unitSelect" class="large-input" onchange="handleUnitFilterChange()">
           <option value="">-- Semua Satuan (Tampilkan Semua Barang) --</option>
         </select>
+        <!-- Multi-pilih Satuan khusus MASTER RANMOR -->
+        <div id="ranmorMultiFilterWrap" class="hidden mt-2 space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-xs font-extrabold text-[#7dd3fc]">Multi Pilihan Satuan (Centang beberapa satuan sekaligus):</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="btnSelectAllRanmorUnits" onclick="selectAllRanmorUnits()" class="px-2.5 py-1 rounded-lg bg-[#1d4ed8] hover:bg-[#1e40af] text-white text-[11px] font-extrabold border-none cursor-pointer">Pilih Semua</button>
+              <button type="button" onclick="clearRanmorUnits()" class="px-2.5 py-1 rounded-lg bg-[#1e293b] hover:bg-[#334155] text-[#e2e8f0] text-[11px] font-extrabold border border-[#475569] cursor-pointer">Hapus Pilihan</button>
+            </div>
+          </div>
+          <input
+            type="text"
+            id="ranmorUnitSearchInput"
+            class="large-input !min-h-[40px] !text-sm"
+            placeholder="Cari nama satuan di daftar filter..."
+            oninput="renderRanmorUnitFilterChips()"
+          />
+          <div id="ranmorMultiFilterChips" class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-2 rounded-xl bg-[#091526] border border-[#2b4870]"></div>
+        </div>
         <div id="unitWaExportWrap" class="hidden mt-2">
           <button type="button" id="btnSendUnitWa" onclick="sendUnitFilteredDataToWhatsApp()" class="touch-btn w-full bg-[#16a34a] hover:bg-[#15803d] text-white border-none shadow-sm">
             Kirim Data Satuan ke WA
           </button>
         </div>
+      </div>
+
+      <!-- Rekapitulasi MASTER RANMOR -->
+      <div id="ranmorRecapBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span id="ranmorRecapTitle" class="font-extrabold text-[#fdba74] text-xs sm:text-sm">Rekapitulasi MASTER RANMOR (Per Unit &amp; Per Satuan)</span>
+          <button type="button" onclick="toggleRanmorRecapDetail()" id="toggleRanmorRecapBtn" class="px-2.5 py-1 rounded-lg bg-[#162d4d] border border-[#38bdf8]/40 text-[#7dd3fc] text-[11px] font-extrabold cursor-pointer">Sembunyikan</button>
+        </div>
+        <div id="ranmorRecapContent" class="space-y-2.5"></div>
       </div>
 
       <div id="kaporExportBox" class="hidden mt-2.5 pt-2.5 border-t border-[#233b5c]">
@@ -1077,6 +1104,9 @@
     let currentRowsCache = [];
     let currentFilteredRows = [];
     let selectedUnitFilter = "";
+    let selectedRanmorUnits = [];
+    let ranmorAvailableUnits = [];
+    let isRanmorRecapVisible = true;
     let visibleLimit = 100;
     let isLiveMode = true;
     let savedEndpoint = DEFAULT_APPS_SCRIPT_URL;
@@ -1186,12 +1216,18 @@
       const box = document.getElementById("unitFilterBox");
       const select = document.getElementById("unitSelect");
       const waWrap = document.getElementById("unitWaExportWrap");
+      const multiWrap = document.getElementById("ranmorMultiFilterWrap");
+      const multiChips = document.getElementById("ranmorMultiFilterChips");
+      const recapBox = document.getElementById("ranmorRecapBox");
       if (!box || !select) return;
 
       if (!isUnitRielTab(currentTab)) {
         box.classList.add("hidden");
         waWrap?.classList.add("hidden");
+        multiWrap?.classList.add("hidden");
+        recapBox?.classList.add("hidden");
         selectedUnitFilter = "";
+        selectedRanmorUnits = [];
         select.value = "";
         return;
       }
@@ -1226,27 +1262,197 @@
 
       const prevValue = selectedUnitFilter;
       select.innerHTML = `<option value="">-- Semua Satuan (Tampilkan Semua Barang) --</option>`;
-      Array.from(unitSet).forEach(unitName => {
+      const unitList = Array.from(unitSet);
+      unitList.forEach(unitName => {
         const opt = document.createElement("option");
         opt.value = unitName;
         opt.textContent = unitName;
         select.appendChild(opt);
       });
 
-      if (prevValue && unitSet.has(prevValue)) {
-        select.value = prevValue;
+      if (currentTab === "MASTER RANMOR") {
+        select.classList.add("hidden");
+        multiWrap?.classList.remove("hidden");
+        ranmorAvailableUnits = unitList;
+        selectedRanmorUnits = selectedRanmorUnits.filter(u => unitSet.has(u));
+        renderRanmorUnitFilterChips();
+        selectedUnitFilter = selectedRanmorUnits.length === 1 ? selectedRanmorUnits[0] : "";
       } else {
-        selectedUnitFilter = "";
-        select.value = "";
+        select.classList.remove("hidden");
+        multiWrap?.classList.add("hidden");
+        recapBox?.classList.add("hidden");
+        selectedRanmorUnits = [];
+        ranmorAvailableUnits = [];
+        if (prevValue && unitSet.has(prevValue)) {
+          select.value = prevValue;
+        } else {
+          selectedUnitFilter = "";
+          select.value = "";
+        }
       }
       updateUnitWaExportButton();
+    }
+
+    function renderRanmorUnitFilterChips() {
+      const multiChips = document.getElementById("ranmorMultiFilterChips");
+      const selectAllBtn = document.getElementById("btnSelectAllRanmorUnits");
+      if (!multiChips) return;
+      const q = (document.getElementById("ranmorUnitSearchInput")?.value || "").trim().toLowerCase();
+      const filteredUnits = q
+        ? ranmorAvailableUnits.filter(u => u.toLowerCase().includes(q))
+        : ranmorAvailableUnits;
+      if (selectAllBtn) {
+        selectAllBtn.textContent = q
+          ? `Pilih Semua (${filteredUnits.length})`
+          : "Pilih Semua";
+      }
+      if (!filteredUnits.length) {
+        multiChips.innerHTML = `<div class="text-xs font-semibold text-[#94a3b8] px-1">Satuan tidak ditemukan.</div>`;
+        return;
+      }
+      multiChips.innerHTML = filteredUnits.map(unitName => {
+        const isChecked = selectedRanmorUnits.includes(unitName);
+        return `<label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-extrabold cursor-pointer select-none transition-colors ${isChecked ? "bg-[#f97316] border-[#fdba74] text-white" : "bg-[#13253e] border-[#2b4870] text-[#cbd5e1]"}">
+          <input type="checkbox" class="accent-[#0b2545] w-3.5 h-3.5" value="${escapeHtml(unitName)}" ${isChecked ? "checked" : ""} onchange="toggleRanmorUnitFilter(this)" />
+          <span>${escapeHtml(unitName)}</span>
+        </label>`;
+      }).join("");
+    }
+
+    function toggleRanmorUnitFilter(checkboxEl) {
+      const unitName = checkboxEl.value;
+      if (checkboxEl.checked) {
+        if (!selectedRanmorUnits.includes(unitName)) selectedRanmorUnits.push(unitName);
+      } else {
+        selectedRanmorUnits = selectedRanmorUnits.filter(u => u !== unitName);
+      }
+      selectedUnitFilter = selectedRanmorUnits.length === 1 ? selectedRanmorUnits[0] : "";
+      visibleLimit = 100;
+      populateUnitDropdown(currentRowsCache);
+      filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+    }
+
+    function selectAllRanmorUnits() {
+      const q = (document.getElementById("ranmorUnitSearchInput")?.value || "").trim().toLowerCase();
+      const targetUnits = q
+        ? ranmorAvailableUnits.filter(u => u.toLowerCase().includes(q))
+        : ranmorAvailableUnits;
+      if (!targetUnits.length) return;
+      targetUnits.forEach(u => {
+        if (!selectedRanmorUnits.includes(u)) selectedRanmorUnits.push(u);
+      });
+      selectedUnitFilter = selectedRanmorUnits.length === 1 ? selectedRanmorUnits[0] : "";
+      visibleLimit = 100;
+      populateUnitDropdown(currentRowsCache);
+      filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+    }
+
+    function clearRanmorUnits() {
+      selectedRanmorUnits = [];
+      selectedUnitFilter = "";
+      visibleLimit = 100;
+      populateUnitDropdown(currentRowsCache);
+      filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
+    }
+
+    function toggleRanmorRecapDetail() {
+      isRanmorRecapVisible = !isRanmorRecapVisible;
+      const content = document.getElementById("ranmorRecapContent");
+      const btn = document.getElementById("toggleRanmorRecapBtn");
+      if (content) content.classList.toggle("hidden", !isRanmorRecapVisible);
+      if (btn) btn.textContent = isRanmorRecapVisible ? "Sembunyikan" : "Tampilkan";
+    }
+
+    function renderRanmorRecap(filteredRows) {
+      const box = document.getElementById("ranmorRecapBox");
+      const content = document.getElementById("ranmorRecapContent");
+      const titleEl = document.getElementById("ranmorRecapTitle");
+      if (!box || !content) return;
+      if (currentTab !== "MASTER RANMOR") {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const rows = filteredRows || [];
+      const searchQ = (document.getElementById("searchInput")?.value || "").trim();
+      const filterParts = [];
+      if (selectedRanmorUnits.length > 0) filterParts.push(`${selectedRanmorUnits.length} satuan dipilih`);
+      if (searchQ) filterParts.push(`"${searchQ}"`);
+      if (titleEl) {
+        titleEl.textContent = filterParts.length > 0
+          ? `Rekapitulasi MASTER RANMOR (Filter: ${filterParts.join(" • ")})`
+          : "Rekapitulasi MASTER RANMOR (Semua Data)";
+      }
+      const rowUnitKey = findRowUnitColumnKey(currentRowsCache);
+      const byUnit = new Map();
+      const byVehicle = new Map();
+      let totalBaik = 0, totalRR = 0, totalRB = 0;
+
+      rows.forEach(r => {
+        const norm = normalizeRowFields(r);
+        const satuan = rowUnitKey ? (String(r[rowUnitKey] || "").trim() || "LAINNYA") : "LAINNYA";
+        const kendaraan = String(norm["MEREK RANMOR"] || norm["NAMA BARANG"] || norm["JENIS"] || norm["BARANG"] || "TANPA MEREK").trim();
+        const kondisi = String(norm["KONDISI"] || "").trim().toUpperCase();
+
+        byUnit.set(satuan, (byUnit.get(satuan) || 0) + 1);
+        byVehicle.set(kendaraan, (byVehicle.get(kendaraan) || 0) + 1);
+        if (kondisi === "BAIK" || kondisi === "B") totalBaik++;
+        else if (kondisi === "RR" || kondisi.includes("RINGAN")) totalRR++;
+        else if (kondisi === "RB" || kondisi.includes("BERAT")) totalRB++;
+      });
+
+      const unitSorted = Array.from(byUnit.entries()).sort((a, b) => b[1] - a[1]);
+      const vehicleSorted = Array.from(byVehicle.entries()).sort((a, b) => b[1] - a[1]);
+
+      content.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-[#2563eb]/60 text-center">
+            <div class="text-[11px] font-bold text-[#93c5fd]">TOTAL UNIT</div>
+            <div class="text-lg font-extrabold text-white">${rows.length}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-emerald-500/50 text-center">
+            <div class="text-[11px] font-bold text-emerald-300">BAIK</div>
+            <div class="text-lg font-extrabold text-emerald-300">${totalBaik}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-amber-500/50 text-center">
+            <div class="text-[11px] font-bold text-amber-300">RR</div>
+            <div class="text-lg font-extrabold text-amber-300">${totalRR}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-red-500/50 text-center">
+            <div class="text-[11px] font-bold text-red-300">RB</div>
+            <div class="text-lg font-extrabold text-red-300">${totalRB}</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-[#233b5c]">
+            <div class="text-[11px] font-extrabold uppercase text-[#7dd3fc] mb-1.5">Jumlah per Satuan (${unitSorted.length} satuan)</div>
+            <div class="max-h-40 overflow-y-auto space-y-1 text-xs">
+              ${unitSorted.map(([s, c]) => `<div class="flex justify-between gap-2 border-b border-[#1c3250] pb-1"><span class="text-[#e2e8f0] font-semibold truncate">${escapeHtml(s)}</span><span class="text-[#fdba74] font-extrabold">${c} unit</span></div>`).join("") || `<div class="text-[#64748b]">Tidak ada data</div>`}
+            </div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-[#091526] border border-[#233b5c]">
+            <div class="text-[11px] font-extrabold uppercase text-[#7dd3fc] mb-1.5">Jumlah per Jenis/Merek (${vehicleSorted.length} jenis)</div>
+            <div class="max-h-40 overflow-y-auto space-y-1 text-xs">
+              ${vehicleSorted.map(([v, c]) => `<div class="flex justify-between gap-2 border-b border-[#1c3250] pb-1"><span class="text-[#e2e8f0] font-semibold truncate">${escapeHtml(v)}</span><span class="text-[#38bdf8] font-extrabold">${c} unit</span></div>`).join("") || `<div class="text-[#64748b]">Tidak ada data</div>`}
+            </div>
+          </div>
+        </div>
+      `;
     }
 
     function updateUnitWaExportButton() {
       const waWrap = document.getElementById("unitWaExportWrap");
       const waBtn = document.getElementById("btnSendUnitWa");
       if (!waWrap || !waBtn) return;
-      if (isUnitRielTab(currentTab) && selectedUnitFilter) {
+      const searchQ = (document.getElementById("searchInput")?.value || "").trim();
+      if (currentTab === "MASTER RANMOR" && (selectedRanmorUnits.length > 0 || searchQ.length > 0)) {
+        waWrap.classList.remove("hidden");
+        if (searchQ && selectedRanmorUnits.length === 0) {
+          waBtn.textContent = `Kirim Kekuatan "${searchQ}" ke WA`;
+        } else {
+          waBtn.textContent = `Kirim Data (${selectedRanmorUnits.length} Satuan) ke WA`;
+        }
+      } else if (isUnitRielTab(currentTab) && selectedUnitFilter) {
         waWrap.classList.remove("hidden");
         waBtn.textContent = `Kirim Data ${selectedUnitFilter} ke WA`;
       } else {
@@ -1262,153 +1468,237 @@
     }
 
     function sendUnitFilteredDataToWhatsApp() {
-      if (!isUnitRielTab(currentTab) || !selectedUnitFilter) return;
+      const searchQ = (document.getElementById("searchInput")?.value || "").trim();
       const rows = currentFilteredRows || [];
-      if (!rows.length) {
-        showToast(`Tidak ada data untuk satuan ${selectedUnitFilter}.`);
+
+      if (currentTab === "MASTER RANMOR") {
+        if (!rows.length) {
+          showToast("Tidak ada data kendaraan yang cocok untuk dikirim ke WA.");
+          return;
+        }
+        const rowUnitKey = findRowUnitColumnKey(currentRowsCache);
+        const byUnitAndType = new Map();
+        const byUnitTotal = new Map();
+        const uomSet = new Set();
+
+        rows.forEach(r => {
+          const norm = normalizeRowFields(r);
+          const satuan = rowUnitKey ? (String(r[rowUnitKey] || "").trim() || "LAINNYA") : "LAINNYA";
+          const jenis = String(norm["MEREK RANMOR"] || norm["NAMA BARANG"] || norm["JENIS"] || norm["BARANG"] || "TANPA MEREK").trim();
+          const uomEntry = Object.entries(r).find(([k, v]) => isMeasureUnitColumn(k, currentRowsCache) && String(v ?? "").trim() && String(v).trim() !== "-");
+          const uomLabel = uomEntry ? String(uomEntry[1]).trim() : "Unit";
+          uomSet.add(uomLabel);
+
+          const comboKey = `${satuan}|||${jenis}`;
+          const prevCombo = byUnitAndType.get(comboKey) || { satuan, jenis, count: 0, uom: uomLabel };
+          prevCombo.count += 1;
+          byUnitAndType.set(comboKey, prevCombo);
+
+          const prevUnit = byUnitTotal.get(satuan) || { count: 0, uom: uomLabel };
+          prevUnit.count += 1;
+          byUnitTotal.set(satuan, prevUnit);
+        });
+
+        const comboSorted = Array.from(byUnitAndType.values()).sort((a, b) => {
+          const cmpSat = a.satuan.localeCompare(b.satuan);
+          return cmpSat !== 0 ? cmpSat : b.count - a.count;
+        });
+        const unitSorted = Array.from(byUnitTotal.entries()).sort((a, b) => b[1].count - a[1].count);
+        const totalUom = uomSet.size === 1 ? Array.from(uomSet)[0] : "Unit";
+        const titleLabel = searchQ
+          ? searchQ.toUpperCase()
+          : (selectedRanmorUnits.length > 0 ? selectedRanmorUnits.join(", ").toUpperCase() : "SEMUA RANMOR");
+
+        const lines = [`KEKUATAN KENDARAAN ${titleLabel}`];
+        comboSorted.forEach((item, idx) => {
+          lines.push(`${idx + 1}. ${item.satuan} ${item.jenis} ${item.count} ${item.uom}`);
+        });
+        lines.push(``);
+        lines.push(`Total per Satuan:`);
+        unitSorted.forEach(([satuan, info]) => {
+          lines.push(`- ${satuan}: ${info.count} ${info.uom}`);
+        });
+        lines.push(`Total Keseluruhan: ${rows.length} ${totalUom}`);
+
+        const fullText = lines.join("\n");
+        const encodedText = encodeURIComponent(fullText);
+
+        // Salin otomatis ke clipboard (prioritas Clipboard API modern)
+        const copyToClipboard = async (text) => {
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(text);
+              return true;
+            } catch (_) {}
+          }
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-9999px";
+            ta.style.left = "-9999px";
+            document.body.appendChild(ta);
+            ta.focus();
+            ta.select();
+            ta.setSelectionRange(0, text.length);
+            const ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok;
+          } catch (_) {
+            return false;
+          }
+        };
+
+        copyToClipboard(fullText).then((copied) => {
+          if (encodedText.length > 1800) {
+            if (copied) {
+              showToast("Teks terlalu panjang untuk link WA langsung — teks lengkap sudah disalin! Silakan Paste (Tempel) di WhatsApp.");
+            } else {
+              showToast("Teks terlalu panjang dan gagal disalin otomatis. Kurangi pilihan satuan agar bisa langsung kirim WA.");
+            }
+            return;
+          }
+          window.open(`https://wa.me/?text=${encodedText}`, "_blank", "noopener,noreferrer");
+        });
         return;
       }
-      const lines = [`*REKAP ${currentTab} — SATUAN ${selectedUnitFilter.toUpperCase()}*`, `Total Item: ${rows.length}`, ``];
-      rows.forEach((rawRow, idx) => {
-        const norm = normalizeRowFields(rawRow);
-        if (isRanmorUnitTab(currentTab)) {
-          const title = norm["MEREK RANMOR"] || norm["NAMA BARANG"] || norm["BARANG"] || `Unit #${idx + 1}`;
-          const plat = norm["NO PLAT BARU"] || norm["NO REG"] || "";
-          const kondisi = norm["KONDISI"] ? ` (${norm["KONDISI"]})` : "";
-          lines.push(`${idx + 1}. *${title}*${plat ? " — " + plat : ""}${kondisi}`);
-        } else {
-          lines.push(`${idx + 1}. ${norm["NAMA BARANG"] || `Item #${idx + 1}`} : *${norm["JUMLAH"] || "-"}*`);
-        }
+
+      const activeLabel = selectedUnitFilter;
+      if (!isUnitRielTab(currentTab) || !activeLabel) return;
+      if (!rows.length) {
+        showToast(`Tidak ada data untuk satuan ${activeLabel}.`);
+        return;
+      }
+      const lines = [`*REKAP ${currentTab} — SATUAN ${activeLabel.toUpperCase()}*`, `Total Item: ${rows.length}`, ``];
+      rows.slice(0, 80).forEach((r, idx) => {
+        const n = normalizeRowFields(r);
+        const title = n["MEREK RANMOR"] || n["NAMA BARANG"] || n["BARANG"] || n["JENIS"] || `Item ${idx + 1}`;
+        const plat = n["NO PLAT BARU"] ? ` (${n["NO PLAT BARU"]})` : "";
+        const kondisi = n["KONDISI"] ? ` - ${n["KONDISI"]}` : "";
+        lines.push(`${idx + 1}. ${title}${plat}${kondisi}`);
       });
+      if (rows.length > 80) lines.push(`... dan ${rows.length - 80} item lainnya.`);
       window.open(`https://wa.me/?text=${encodeURIComponent(lines.join("\n"))}`, "_blank", "noopener,noreferrer");
     }
 
     function showToast(msg) {
-      const box = document.getElementById("toastBox");
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.add("show");
-      clearTimeout(box._timer);
-      box._timer = setTimeout(() => box.classList.remove("show"), 3600);
+      const el = document.getElementById("toastBox");
+      if (!el) return;
+      el.textContent = String(msg || "");
+      el.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => el.classList.remove("show"), 3200);
     }
 
     function updateModeBadge() {
       const badge = document.getElementById("modeBadge");
       if (!badge) return;
-      badge.className = isLiveMode ? "mode-badge badge-live" : "mode-badge badge-demo";
-      badge.textContent = isLiveMode ? "● Terhubung Online" : "● Mode Pratinjau / Demo";
-    }
-
-    function selectCategory(catKey, btnEl) {
-      if (!presenceDisplayName) {
-        showToast("Isi identitas (Nama & Pangkat) terlebih dahulu untuk membuka tab.");
-        openOnlineUsersModal(true);
-        return;
+      if (isLiveMode) {
+        badge.className = "mode-badge badge-live";
+        badge.textContent = "● Terhubung Online";
+      } else {
+        badge.className = "mode-badge badge-demo";
+        badge.textContent = "● Mode Demo / Offline";
       }
-      currentCategory = catKey;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) btnEl.classList.add("active");
-      const tabs = CATEGORY_TABS[catKey] || ["NOMINATIF"];
-      currentTab = tabs[0];
-      selectedUnitFilter = "";
-      updateSchemaBadge([]);
-      renderSubtabs();
-      loadTabData();
     }
 
-    function renderSubtabs() {
-      const container = document.getElementById("subtabContainer");
-      const tabs = CATEGORY_TABS[currentCategory] || [];
-      container.innerHTML = "";
-      tabs.forEach(tabName => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "subtab-pill" + (tabName === currentTab ? " active" : "");
-        btn.textContent = tabName;
-        btn.onclick = () => {
-          if (!presenceDisplayName) {
-            showToast("Isi identitas (Nama & Pangkat) terlebih dahulu untuk membuka tab.");
-            openOnlineUsersModal(true);
-            return;
-          }
-          currentTab = tabName;
-          selectedUnitFilter = "";
-          updateSchemaBadge([]);
-          renderSubtabs();
-          loadTabData();
-        };
-        container.appendChild(btn);
-      });
-      document.getElementById("activeTabText").textContent = currentTab;
+    function updateContextualActionBoxes() {
       document.getElementById("kaporExportBox")?.classList.toggle("hidden", currentTab !== "UKURAN KAPOR STAFLOG");
       document.getElementById("pejabatActionBox")?.classList.toggle("hidden", currentTab !== "NAMA PEJABAT");
       document.getElementById("arsipActionBox")?.classList.toggle("hidden", currentTab !== "ARSIP");
       document.getElementById("hotNewsActionBox")?.classList.toggle("hidden", currentTab !== "HOT NEWS");
     }
 
-    function fetchJsonp(url, timeoutMs = 15000) {
+    function renderSubtabs() {
+      const container = document.getElementById("subtabContainer");
+      if (!container) return;
+      const tabs = CATEGORY_TABS[currentCategory] || [];
+      container.innerHTML = tabs.map(t => `
+        <button type="button" class="subtab-pill ${t === currentTab ? "active" : ""}" onclick="selectTab('${t.replace(/'/g, "\\'")}')">
+          ${escapeHtml(t)}
+        </button>
+      `).join("");
+      const activeText = document.getElementById("activeTabText");
+      if (activeText) activeText.textContent = currentTab;
+      updateContextualActionBoxes();
+    }
+
+    function selectCategory(cat, btnEl) {
+      if (!CATEGORY_TABS[cat]) return;
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      currentTab = CATEGORY_TABS[cat][0];
+      selectedUnitFilter = "";
+      selectedRanmorUnits = [];
+      renderSubtabs();
+      loadTabData(false);
+    }
+
+    function selectTab(tabName) {
+      currentTab = tabName;
+      selectedUnitFilter = "";
+      selectedRanmorUnits = [];
+      renderSubtabs();
+      loadTabData(false);
+    }
+
+    function getSheetNameCandidates(tabName) {
+      const clean = String(tabName || "").trim();
+      return [clean];
+    }
+
+    function fetchJsonp(url, timeoutMs = 8000) {
       return new Promise((resolve, reject) => {
-        const cbName = "cb_slog_" + Date.now() + "_" + Math.floor(Math.random() * 10000);
+        const cbName = "jsonp_cb_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now();
         const script = document.createElement("script");
         let done = false;
         const timer = setTimeout(() => {
           if (done) return;
           done = true;
-          delete window[cbName];
-          script.remove();
+          cleanup();
           reject(new Error("JSONP timeout"));
         }, timeoutMs);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (_) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
         window[cbName] = (data) => {
           if (done) return;
           done = true;
-          clearTimeout(timer);
-          delete window[cbName];
-          script.remove();
+          cleanup();
           resolve(data);
         };
+
         const sep = url.includes("?") ? "&" : "?";
-        script.src = `${url}${sep}callback=${cbName}`;
+        script.src = `${url}${sep}callback=${encodeURIComponent(cbName)}`;
         script.onerror = () => {
           if (done) return;
           done = true;
-          clearTimeout(timer);
-          delete window[cbName];
-          script.remove();
-          reject(new Error("JSONP script error"));
+          cleanup();
+          reject(new Error("JSONP load error"));
         };
-        document.head.appendChild(script);
+        document.body.appendChild(script);
       });
     }
 
-    function getSheetNameCandidates(tabName) {
-      const map = {
-        "MASTER RANMOR": ["MASTER RANMOR", "RANMOR KORPASGAT", "RANMOR", "DATA RANMOR KORPASGAT"],
-        "RANSUS": ["RANSUS", "RANSUS KORPASGAT", "DATA RANSUS KORPASGAT"],
-        "CEKLIST RANSUS": ["CEKLIST RANSUS", "CHECKLIST RANSUS", "CEKLIS RANSUS"],
-        "SENMU RIEL": ["SENMU RIEL", "SENJATA & MUNISI RIEL", "SENJATA RIEL"],
-        "SENMU TOTAL": ["SENMU TOTAL", "SENJATA & MUNISI TOTAL", "SENJATA TOTAL"],
-        "ALPALSUS RIEL": ["ALPALSUS RIEL", "ALPALSUS"],
-        "ALPALSUS TOTAL": ["ALPALSUS TOTAL"]
-      };
-      return map[tabName] || [tabName];
-    }
-
-    async function fetchAppsScriptSingleName(sheetName, query) {
-      const reqUrl = `${getActiveScriptUrl()}?sheet=${encodeURIComponent(sheetName)}&q=${encodeURIComponent(query || "")}&_t=${Date.now()}`;
+    function fetchAppsScriptSingleName(sheetName, query) {
+      const scriptUrl = getActiveScriptUrl();
+      const params = new URLSearchParams({ sheet: sheetName, _t: String(Date.now()) });
+      if (query) params.set("q", query);
+      const reqUrl = `${scriptUrl}?${params.toString()}`;
       const fetchAttempt = (async () => {
-        const controller = new AbortController();
-        const t = setTimeout(() => controller.abort(), 5000);
-        try {
-          const res = await fetch(reqUrl, { redirect: "follow", cache: "no-store", signal: controller.signal });
-          const data = await res.json();
-          if (data && data.status === "ok" && Array.isArray(data.rows)) return data.rows;
-          throw new Error(data?.message || "Invalid response");
-        } finally {
-          clearTimeout(t);
-        }
+        const res = await fetch(reqUrl, { redirect: "follow", cache: "no-store" });
+        const data = await res.json();
+        if (data && data.status === "ok" && Array.isArray(data.rows)) return data.rows;
+        throw new Error(data?.message || "Invalid fetch response");
       })();
       const jsonpAttempt = (async () => {
-        const data = await fetchJsonp(reqUrl, 5000);
+        const data = await fetchJsonp(reqUrl, 6000);
         if (data && data.status === "ok" && Array.isArray(data.rows)) return data.rows;
         throw new Error(data?.message || "Invalid JSONP response");
       })();
@@ -1513,9 +1803,13 @@
     function clearSearch() {
       const input = document.getElementById("searchInput");
       if (input) input.value = "";
+      const ranmorUnitSearch = document.getElementById("ranmorUnitSearchInput");
+      if (ranmorUnitSearch) ranmorUnitSearch.value = "";
       selectedUnitFilter = "";
+      selectedRanmorUnits = [];
       const unitSelect = document.getElementById("unitSelect");
       if (unitSelect) unitSelect.value = "";
+      if (currentTab === "MASTER RANMOR") populateUnitDropdown(currentRowsCache);
       updateUnitWaExportButton();
       visibleLimit = 100;
       filterAndRender(currentRowsCache, "");
@@ -1534,7 +1828,10 @@
       const filtered = (rows || []).filter((row) => {
         if (currentTab === "HOT NEWS" && isHotNewsHeaderRow(row)) return false;
         if (isAlpalsusOrSenmu && isAlpalsusSenmuHeaderRow(row)) return false;
-        if (isUnitRielTab(currentTab) && selectedUnitFilter) {
+        if (currentTab === "MASTER RANMOR" && selectedRanmorUnits.length > 0 && rowUnitKey) {
+          const rowUnitVal = String(row[rowUnitKey] || "").trim().toLowerCase();
+          if (!selectedRanmorUnits.some(u => u.toLowerCase() === rowUnitVal)) return false;
+        } else if (isUnitRielTab(currentTab) && selectedUnitFilter) {
           if (rowUnitKey) {
             if (String(row[rowUnitKey] || "").trim().toLowerCase() !== selectedUnitFilter.toLowerCase()) return false;
           } else if (!hasPositiveStock(row[selectedUnitFilter])) return false;
@@ -1545,6 +1842,8 @@
       currentFilteredRows = filtered;
       const countEl = document.getElementById("resultCountText");
       if (countEl) countEl.textContent = `${filtered.length} data tampil`;
+      updateUnitWaExportButton();
+      renderRanmorRecap(filtered);
       renderTableRows(filtered);
     }
 
@@ -2389,9 +2688,20 @@
     }
 
     function findRowValueByPrefix(rowObj, prefix) {
-      const upperPrefix = prefix.trim().toUpperCase();
-      const key = Object.keys(rowObj || {}).find(k => k.trim().toUpperCase() === upperPrefix || k.trim().toUpperCase().startsWith(upperPrefix));
-      return key ? String(rowObj[key] ?? "").trim() : "";
+      const normalize = (s) => String(s || "").trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+      const normPrefix = normalize(prefix);
+      const keys = Object.keys(rowObj || {});
+      const key = keys.find(k => {
+        const nk = normalize(k);
+        return nk === normPrefix || nk.startsWith(normPrefix);
+      });
+      if (key) return String(rowObj[key] ?? "").trim();
+      // Fallback khusus untuk kolom T-SHIRT (mis. KAOS)
+      if (normPrefix === "TSHIRT") {
+        const aliasKey = keys.find(k => normalize(k).includes("KAOS") || normalize(k).includes("TSHIRT"));
+        if (aliasKey) return String(rowObj[aliasKey] ?? "").trim();
+      }
+      return "";
     }
 
     function getNextKaporNo() {
@@ -2456,39 +2766,51 @@
         "TUTUP KEPALA": val("kf_TUTUP_KEPALA"),
         "BAJU PDH": val("kf_BAJU_PDH"),
         "CELANA PDH": val("kf_CELANA_PDH"),
-        "T-SHIRT": val("kf_T_SHIRT"),
+        "T SHIRT": val("kf_T_SHIRT"),
         "PDL TNI": val("kf_PDL_TNI"),
         "PAKAIAN OLGA": val("kf_PAKAIAN_OLGA"),
         "TUTUP KAKI": val("kf_TUTUP_KAKI"),
         "SEPATU PDL": val("kf_SEPATU_PDL")
       };
 
-      if (!isLiveMode) {
-        if (mode === "add") {
-          currentRowsCache.push(payloadData);
-        } else {
-          const mk = JSON.parse(matchKey || "{}");
-          if (typeof mk.rowIdx === "number" && currentRowsCache[mk.rowIdx]) {
-            currentRowsCache[mk.rowIdx] = { ...currentRowsCache[mk.rowIdx], ...payloadData };
-          }
+      const btn = document.getElementById("kaporSubmitBtn");
+      if (btn) { btn.disabled = true; btn.textContent = "Menyimpan..."; }
+
+      const scriptUrl = getActiveScriptUrl();
+      let saveRes = null;
+      let errMsg = "";
+      try {
+        try {
+          const res = await fetch(scriptUrl, {
+            method: "POST",
+            redirect: "follow",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "saveKapor",
+              mode,
+              matchKey,
+              data: payloadData
+            })
+          });
+          saveRes = JSON.parse(await res.text());
+        } catch (_) {
+          const reqUrl = `${scriptUrl}?action=saveKapor&mode=${encodeURIComponent(mode)}&matchKey=${encodeURIComponent(matchKey)}&data=${encodeURIComponent(JSON.stringify(payloadData))}`;
+          try { saveRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { saveRes = await fetchJsonp(reqUrl, 12000); }
         }
-        closeKaporFormModal();
-        showToast("Data Kapor diperbarui di mode pratinjau!");
-        filterAndRender(currentRowsCache, document.getElementById("searchInput").value.trim());
-        return;
+        if (!saveRes || saveRes.status === "error") {
+          errMsg = saveRes?.message || "Server tidak merespons sukses.";
+        }
+      } catch (err) {
+        errMsg = err?.message || "Gagal menyinkronkan data Kapor.";
       }
 
-      const reqUrl = `${getActiveScriptUrl()}?action=saveKapor&mode=${encodeURIComponent(mode)}&matchKey=${encodeURIComponent(matchKey)}&data=${encodeURIComponent(JSON.stringify(payloadData))}`;
-      try {
-        let saveRes;
-        try { saveRes = await (await fetch(reqUrl, { redirect: "follow" })).json(); } catch (_) { saveRes = await fetchJsonp(reqUrl, 12000); }
-        if (saveRes?.status === "error") { showToast(`Error: ${saveRes.message}`); return; }
-        closeKaporFormModal();
-        showToast("Data Kapor berhasil diperbarui!");
-        await loadTabData(true);
-      } catch (_) {
-        showToast("Gagal menyinkronkan data Kapor.");
-      }
+      if (btn) { btn.disabled = false; btn.textContent = "Simpan ke Google Sheet"; }
+      if (errMsg) { showToast(`Error: ${errMsg}`); return; }
+
+      closeKaporFormModal();
+      showToast("Data Kapor berhasil diperbarui!");
+      try { localStorage.removeItem("korpasgat_cache_UKURAN KAPOR STAFLOG"); } catch (_) {}
+      await loadTabData(true);
     }
 
     function openPejabatFormModal(mode, rowData, rowIdx) {
